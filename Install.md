@@ -23,6 +23,28 @@ Built-in reranking adds time, not API charges. On the measured four-core x64 set
 
 On a metered or offline connection, set `LOCAL_LIGHT_PREFETCH=off` in your settings file. Nothing downloads until a feature first asks for it, and that first request pays the whole wait. For Docker the settings file is `docker/orbweaver.local.env`, which you create by copying `docker/orbweaver.local.env.example`. For a source install it's `.env` in the Orbweaver folder, which the first `pnpm start` creates (see [First start questions](#first-start-questions)).
 
+## The quick way
+
+One command installs Git and pnpm if they're missing, downloads the stable release, asks whether you want Docker or from source, and starts it.
+
+On Linux and macOS:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Inktomi93/OrbWeaver/release/install.sh | bash
+```
+
+On Windows, download [`install.cmd`](https://raw.githubusercontent.com/Inktomi93/OrbWeaver/release/install.cmd) and double-click it. It installs Git and pnpm with winget when they're missing, and puts Orbweaver in an `OrbWeaver` folder in your user folder.
+
+Afterwards, the Orbweaver folder has three scripts for every day:
+
+| Script | What it does |
+| - | - |
+| `start.sh` / `start.cmd` | Starts Orbweaver. Anything you add after it goes to `pnpm start`, so `./start.sh --setup` asks the first start questions again and `./start.sh --share` starts a shared session. |
+| `update.sh` / `update.cmd` | Updates to the newest version and starts it again. See [Updating](#updating). |
+| `install.sh` / `install.cmd` | The installer itself. You only need it once. |
+
+The two options below are the same steps by hand.
+
 ## Option 1: Docker
 
 This works the same on Linux, macOS and Windows.
@@ -67,6 +89,8 @@ pnpm install
 pnpm start
 ```
 
+Or run `./start.sh` (Linux, macOS) or `start.cmd` (Windows), which do the same with a few checks first.
+
 The first `pnpm start` builds the app's front end, which takes a little while, then runs the server in that terminal and opens Orbweaver in your default browser once it answers. Press **Ctrl-C** in the terminal to stop it.
 
 If you'd rather it didn't open a browser, set `OPEN_BROWSER=off` in `.env`. It also stays closed when you're connected over SSH.
@@ -84,7 +108,7 @@ The first time you run `pnpm start` in a terminal, it asks a few things and save
 
 Choosing "just me" means no login at all, and other devices on your network can't connect. Right answer if you're the only one using it. Choosing "me and friends" ends with a summary of what was saved and the addresses other devices can open. With password sign-in it also names the next step for friends outside your network: sign in as the owner and press **Start sharing** under Settings, Admin, Multi-user. → [[Share with friends|Share-with-Friends]]
 
-To change your answer later, run `pnpm start --setup`. To try a different port for one run without saving it, use `pnpm start --port 9000`.
+To change your answer later, run `pnpm start --setup` (or `./start.sh --setup`, `start.cmd --setup`). To try a different port for one run without saving it, use `pnpm start --port 9000`.
 
 The questions only appear when someone is at the keyboard. Started from a service, a script or a pipe, `pnpm start` asks nothing and runs on the defaults.
 
@@ -110,14 +134,20 @@ Two files in its `secrets` folder matter more than the rest. One decrypts your s
 
 Orbweaver updates by pulling the latest code and starting again. Your data stays where it is.
 
-**Docker:**
+**The easy way:** run `./update.sh` in the Orbweaver folder, or double-click `update.cmd` on Windows. It works for both kinds of install.
+
+- **From source**, if Orbweaver is running, it asks you to stop it in its own window (Ctrl-C, or close the window) and waits. Orbweaver finishes what it's doing and closes its database before it stops, so nothing is cut off mid-write. Then it downloads the update, installs it and starts Orbweaver again. `./update.sh --no-start` updates without starting.
+- **In Docker**, it pulls the new image (or rebuilds yours, if you built it from the checkout) and restarts the container. Docker gives the app 30 seconds to finish before it stops it.
+- It refuses to touch a checkout where you've changed files, and says which ones, so an update never overwrites your edits.
+
+**By hand, Docker:**
 
 ```bash
 git pull
 docker compose -f docker-compose.yaml -f docker/compose.build.yaml up -d --build
 ```
 
-**From source:** stop the app, then:
+**By hand, from source:** stop the app, then:
 
 ```bash
 git pull
@@ -133,7 +163,7 @@ To see which version you're running, open **Settings** and go to **This install*
 
 ## Stopping
 
-- **From source:** press Ctrl-C in the terminal. On Windows with `start.cmd`, press Ctrl-C in its window or close it.
+- **From source:** press Ctrl-C in the terminal, or close the window. Either way Orbweaver finishes what it's doing and closes its database first.
 - **Docker:** `docker compose stop` stops the app and `docker compose start` starts the same container again. Docker also starts it back up after a reboot unless you've stopped it. `docker compose down` removes the container but keeps your data. Don't add `-v` to `down` unless you want your data gone: that deletes the volume.
 
 ## Your first time in the app

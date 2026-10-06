@@ -26,6 +26,8 @@ Stop Orbweaver, then start it like this:
 pnpm share
 ```
 
+With the start scripts, that's `./start.sh --share` (Linux, macOS) or `start.cmd --share` (Windows).
+
 This run uses a password sign-in and prints a public link in the terminal. Your saved sign-in choice is not changed. On a "just me" install the server only answers on your own computer, so nothing opens up on your home network. Press Ctrl-C to stop it, and the next plain `pnpm start` runs as it did before.
 
 If this is your first start, it asks its usual setup questions first. Either answer works for this run, but **me and friends** also opens the server to your network, as it does for good.
@@ -40,7 +42,7 @@ Stop Orbweaver and run:
 pnpm start --setup
 ```
 
-Choose **me and friends**, then **a password stored by orbweaver**. Orbweaver starts when the questions are done. Open it in the browser on that computer and set the owner password when it asks. This also opens Orbweaver to other devices on your network, which [the home network section](#only-on-your-home-network) covers. Then follow [Start sharing](#start-sharing), which the summary at the end of the questions also points you to.
+With the start scripts, that's `./start.sh --setup` or `start.cmd --setup`. Choose **me and friends**, then **a password stored by orbweaver**. Orbweaver starts when the questions are done. Open it in the browser on that computer and set the owner password when it asks. This also opens Orbweaver to other devices on your network, which [the home network section](#only-on-your-home-network) covers. Then follow [Start sharing](#start-sharing), which the summary at the end of the questions also points you to.
 
 ### In Docker
 

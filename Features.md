@@ -160,7 +160,7 @@ The part I over-built. It's all here anyway.
 - **Session recovery.** When a login session expires, a password prompt appears over the live app. Your open chat, draft and scroll position survive.
 - **Deployment safety and tuning.** Admins can block external media URLs, control rich HTML and interactive cards, cap generated-image size, set rate limits and login-attempt caps, and allow specific private-network endpoints. They can also tune the memory pipeline, prompt cache and structured-output strictness, refresh the model catalog, backfill card embeddings, and restart the server.
 - **About this install.** Shows the exact version and commit, with a copy button for bug reports and a manual check for whether you're current on GitHub.
-- **Self-hosting.** Run `docker compose up`, or `pnpm install` and `pnpm start` (or `start.cmd` on Windows). The first start asks for the port and who may sign in (just me, me and friends, or SSO).
+- **Self-hosting.** A one-line installer (`install.sh`, or `install.cmd` on Windows), then `start` and `update` scripts for every day. Or by hand: `docker compose up`, or `pnpm install` and `pnpm start`. The first start asks for the port and who may sign in (just me, me and friends, or SSO).
 - **Mobile and installable web app.** On a phone the app shows one pane at a time with a bottom tab bar (Home, Chats, Characters, You), and everything else lives behind the You sheet. It can be added to your home screen and handles the on-screen keyboard.
 - **Workspace layout.** A rail of sections with list, content and detail panes that dock, collapse or overlay depending on width, a focus-mode toggle, and a Cmd/Ctrl+K palette listing settings, plugin commands and slash commands.
 

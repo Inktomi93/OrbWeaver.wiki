@@ -100,7 +100,7 @@ Two ways. **Backup & Restore** in Settings exports your library as a zip you cho
 
 ### How do I update?
 
-Pull the latest code and start again. Your data stays where it is, and Orbweaver copies your database before it changes it. Updates only go forward, so make a full backup before a big one. → [[Install]]
+Run `./update.sh`, or double-click `update.cmd` on Windows. It waits for a running Orbweaver to stop cleanly, pulls the latest code and starts it again. Your data stays where it is, and Orbweaver copies your database before it changes it. Updates only go forward, so make a full backup before a big one. → [[Install]]
 
 ## Compared with SillyTavern
 
