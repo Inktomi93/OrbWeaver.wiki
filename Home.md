@@ -36,7 +36,7 @@ flowchart LR
 
 You don't need to know networking to get friends in. Choose "me and friends" when you set Orbweaver up, press Start sharing, send them the link. → [[Rooms and group chats|Rooms-and-Group-Chats]], [[Share with friends|Share-with-Friends]]
 
-![Friends in a shared room](images/rooms-invite.png)
+![Friends in a shared room](images/multiplayer-online.png)
 
 ## Turn any story into a game
 
@@ -72,7 +72,9 @@ Characters can hand you things: a sealed letter, a wanted poster, a ship's termi
 
 ## Make it look like your story
 
-There is a stupid level of theme shit in Settings. Read your chat as a visual novel with tall character portraits, as a clean manuscript, or as chat bubbles. Pick a theme or build your own from scratch, set a photo or video backdrop, and tune the glass, grain and type until it feels right. A character can carry their own look, so their chats wear their colors. The sign-in page has a spider on it, because of the name. I've gone by Inktomi online for years, from Iktomi, the Lakota trickster spider. Spiders weave, you weave stories, so: Orbweaver. High art, I assure you. Opus went way over the top animating that spider and I liked it too much to make it stop. → [[Themes]]
+There is a stupid level of theme shit in Settings. Read your chat as a visual novel with tall character portraits, as a clean manuscript, or as chat bubbles. Pick a theme or build your own from scratch, set a photo backdrop, and tune the glass, grain and type until it feels right. A character can carry their own look, so their chats wear their colors. The sign-in page has a spider on it, because of the name. I've gone by Inktomi online for years, from Iktomi, the Lakota trickster spider. Spiders weave, you weave stories, so: Orbweaver. High art, I assure you. Opus went way over the top animating that spider and I liked it too much to make it stop. → [[Themes]]
+
+![A spider weaves an amber web behind Orbweaver’s sign-in screen](images/oidc-loading.gif)
 
 ## Your library
 

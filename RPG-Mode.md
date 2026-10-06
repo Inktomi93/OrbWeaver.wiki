@@ -108,6 +108,8 @@ For a roll using your own character's score, choose **Message tools → Dice rol
 
 **State follows swipes.** Swipe to another version of a reply and the whole panel swaps with it: stats, loot, quests, who's on stage. Reroll a bad turn and what it did goes away with it. That roll never happened. State you edited by hand stays put.
 
+![Swiping a reply changes its health and inventory](images/rpg-swipe.gif)
+
 **Your edits stick.** When the host changes a value by hand, a pin marks it and the story can't overwrite it. Press the pin to release it back to the story. If the story tries to change something you've pinned, **Game actions on this turn** (below) says "your edit kept".
 
 **Resync from story.** If the panel drifts from the story, the host can rebuild it from the recent story in one click, from the **Game** tab (or from the **Scene** tab when the scene is empty). It costs one model call and never overwrites pinned fields. If you changed personas partway through, tick **Restamp my messages first** so the rebuilt state uses your current name.

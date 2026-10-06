@@ -63,6 +63,8 @@ Switch on **Let characters reply to each other** under **Advanced** in **Group b
 - Under **Only when I pick**, auto mode has nobody to hand the next turn to, so it does nothing.
 - Press **Stop generating** to end the chain early.
 
+![Characters reply in turn and keep the scene going](images/group-auto.gif)
+
 ## Save characters as a roster
 
 A **roster** is a saved group: the characters, how each one is set (muted or not, how talkative), the room's group behavior, and any automation rules switched on in the room. If the room is a game, you can also save it as a campaign that starts new chats as a game. → [[RPG mode|RPG-Mode]]

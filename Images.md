@@ -54,6 +54,8 @@ Some chat models can draw as well as write, Gemini's image models among them. Op
 
 Click a picture in the chat to open it large. For pictures you generated, the viewer's **Details** show the prompt, the model, the mode, an **Edited** tag if it was reworked, and what it cost when your provider reports one. A picture you didn't generate, such as someone else's or one you attached, shows **No generation details recorded for this image.** Videos and pictures from outside links open in a plain zoom view with no details.
 
+Restoring an Orbweaver export can bring these recorded details back with the picture. Keep **Image generation history** selected when you export. Missing counts and prices stay unknown; restore does not invent them. → [[Back up and restore|Back-Up-and-Restore]]
+
 ![The picture viewer with its details](images/image-viewer.png)
 
 - **Edit image.** Say how it should change, like "make it night" or "turn the coat red", and press **Generate edit**. You get a new picture, opened in the viewer, and the original stays as it was. The edit isn't posted to the chat. It works on pictures you own, whether generated or attached, and needs an image model that can edit images. If yours can't, the edit fails with a "Couldn't edit the image." message. **Back to the image** takes you out of the edit without changing anything.

@@ -44,9 +44,11 @@ The volume name is the compose project name plus `orbweaver-data`. The shipped c
 
 Open **Settings**, then **Backup & Restore**, then **Export**. Tick what you want and press **Download my library** to get one zip.
 
-- **In it:** characters, the chats you host (with their game state), personas, world info, regex scripts, databank documents, presets, themes, tags, gallery, and a share-safe part of your settings (looks, chat, persona, world info and memory). Media always travels with them.
+- **In it:** characters, the chats you host (with their game state), personas, world info, regex scripts, databank documents, presets, themes, tags, gallery, image generation history, and a share-safe part of your settings (looks, chat, persona, world info and memory). Media always travels with them.
 - **Not in it:** anything not listed above, including model connections and saved keys, model roles, accounts and passwords, and plugins. Memory summaries are not exported either. The Memory switch comes along with your settings. With Memory on, the import report offers **Build memory for imported chats** and shows the estimated model-call count before you confirm. Skip it and each chat builds its memory at its next reply. You can also run **Memory backfill** from **Jobs**. Summaries run on your Utility model, so connect one before starting that work.
 - **Whose library:** the account you are signed in as. On a shared install, each person exports their own.
+
+Keep **Image generation history** selected if you want your generated pictures' recorded details to travel. The export does not preserve embedding or compaction spend history. See [[Stats and Insights|Stats-and-Insights]] for the accounting limits.
 
 The zip carries no credentials, but it does hold your chats and personas, so treat it as private. It also cannot restore a lost install on its own. You will connect your models again afterward ([[Connect a model|Connect-a-Model]]).
 

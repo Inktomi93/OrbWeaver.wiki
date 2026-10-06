@@ -45,7 +45,7 @@ A turn is funded by the room host, even when a friend sent the message. The repl
 
 The host can open **Show details** and choose the **Preview** tab to see what the next turn would send, before sending anything. It shows a bar of how much of the model's context window the prompt uses, split into the parts above (a part with nothing in it is left out). Open any part to read its exact text. History is the transcript you are already reading, so it shows only its cost. Under Cards, each character's share is listed separately, so you can see what each one costs.
 
-![The Preview tab showing the context bar](images/context-preview.png)
+![The Preview tab showing the context bar](images/home-preview.png)
 
 Token counts here are estimates made by Orbweaver. The provider's own count, after the reply, is the real one. If Orbweaver can't read the model's window size, the tab says **window unknown** rather than drawing a ratio it can't back up. The preview doesn't see a message you haven't sent yet, so world info that message would trigger doesn't show until you send.
 
@@ -62,6 +62,10 @@ Like the Preview tab, this is for the host, because a prompt contains every char
 Some providers reuse the front of a prompt if it is exactly the same as last turn's, which makes long chats faster and cheaper. Orbweaver keeps the fixed parts (system, cards) at the front, and the built-in order puts the parts that change every turn after the history.
 
 Content that changes between turns can reduce reuse of the prompt after it. The preset editor warns about changing content before **Chat history**, such as memory or a time macro. World-info sections are not warned about just because they exist. For a particular room, the host's **Preview** names the dynamic lore entries that actually enter that turn's prompt.
+
+Prompt-prefix caching reuses part of the input; the model still writes a new answer. Whether a prefix qualifies depends on the route and its upstream provider. A matching prefix alone does not guarantee a hit.
+
+OpenRouter can separately replay an identical complete response when you request it. A changed turn normally misses; fresh generation actions bypass replay rather than clearing an existing entry. An observed replay hit is free, but unknown token counts remain unknown. [[Connect a model|Connect-a-Model]] shows where to review the connection and preset choices.
 
 ## Group chats
 

@@ -152,6 +152,14 @@ Some servers tell Orbweaver what a model can do, and some don't. It uses three t
 
 If you ran a local backend through SillyTavern's text-completion mode, its presets don't carry over, because Orbweaver has no text-completion mode. [[Coming from SillyTavern|Coming-from-SillyTavern]] has the details.
 
+## Check caching for your connection
+
+Open the saved connection and review **Prompt caching**. Use the controls offered for that model, and read the applied policy and any warning before changing the preset. A route with automatic caching may have no manual controls.
+
+For OpenRouter complete-answer reuse, open your preset's **Params** view and review **Response replay**. Check **Editing for Chat role** and **Connection in view** first. Leave replay off when you want every ordinary request to reach the model. Fresh generation actions, including swipes, bypass replay.
+
+Caching is a request, not a guaranteed discount. Prompt reuse and complete-answer replay are different. See [[How a turn is built|How-a-Turn-Is-Built]] and [[Stats and Insights|Stats-and-Insights]].
+
 ## Model roles
 
 Open **Settings**, then **Connections**, then **Model roles**. Each role is a job, and each job runs on one of your connections.

@@ -92,13 +92,13 @@ flowchart LR
     Rollups --> Insights["Insights"]
 ```
 
-**What counts.** A chat is yours when one of your characters is seated in it and it was actually started; a room that only ever held a seeded greeting doesn't count anywhere. Turns are credited to the host who runs them, so in a room you host, what your friends type counts toward your words and your turns, and a friend playing in your room sees none of it in their own Insights. A reply's figures are its kept version; every other version is a swipe. Swipes add to the swipe count, the swipe words, tokens and generation time, and to the model it ran on, but not to the per-day token chart.
+**What counts.** A chat is yours when one of your characters is seated in it and it was actually started; a room that only ever held a seeded greeting doesn't count anywhere. Shared-room activity follows the characters retained in your library, not who paid for the model call. A room can therefore appear in more than one character owner's Insights. The host still supplies the connection and pays for generation; these library figures are not a payer ledger. A reply's figures are its kept version; every other version is a swipe. Swipes add to the swipe count, the swipe words, tokens and generation time, and to the model it ran on, but not to the per-day token chart.
 
 **Words.** A word is a run of letters or digits; punctuation splits. "Don't" is two words. Shrug.
 
 **Tokens.** Live turns record what the provider reported, or nothing. A SillyTavern import keeps the counts SillyTavern stored and estimates the rest from the text, and those show with a ~ in front. A total that mixes measured and estimated reads as estimated. Any figure with no accounting behind it is a dash, and token and cost totals leave those turns out rather than counting them as zero.
 
-**Spend.** A cost is recorded three ways. OpenRouter reports the real charge on the wire, and on a bring-your-own-key connection the gateway fee and the provider's charge are added together. Other providers get a figure computed from the model catalog's price per million tokens times the tokens they reported. The Claude subscription connection uses the SDK's own cost figure. A local model that reports a cost of zero is a real zero; a turn with no cost at all stays out of the total. The Spend tile doesn't tell you which of these a given dollar came from.
+**Spend.** Available provider-reported prices take precedence. When an OpenRouter bring-your-own-key response reports both its gateway fee and upstream charge, Orbweaver preserves both. Otherwise, compatible configured token rates can establish an estimate. Missing prices stay unknown, and subscription-notional estimates are not added to metered spending. Library totals sum the available compatible prices, so a subtotal can be incomplete. An observed OpenRouter response-cache hit is free; it does not turn missing token counts into known zeros. None of this reconciles your invoice.
 
 **Latency.** TTFT is the gap between sending the request and the first streamed token. Gen time is request start to finish. Both are per generation and come from your most recent 100, so a slow week shows up and an old one ages out.
 
@@ -116,13 +116,13 @@ Message changes update the stored totals as they are saved. **Recompute now** re
 
 ## Limits
 
-- Deleting an image can remove its cost record from a later recompute. Portable export and restore do not preserve image or compaction spending history.
+- Deleting an image can remove its cost record from a later recompute. Backup and restore preserve image-generation history, but not embedding or compaction spend history.
 - Generation averages do not cover every background operation. **Last active** can include changes to chat settings, not only replies.
 - Lifetime only. No date range on the dashboard.
 - The Characters tile counts a card the first time you chat with it, and counts your whole library after a recompute, so a shelf of never-played cards reads low until then.
 - Cache hits are not kept per character.
 - Models and Time tabs always show the whole library, even with a character open.
-- Spend mixes reported and estimated costs without marking which is which.
+- Spend can include compatible reported and configured-rate estimates; missing prices are omitted. Subscription-notional and metered prices cannot form one total.
 - Words are counted on plain letters and digits, so accented text undercounts a little.
 
 Now go look at your p90 and pretend you didn't see it.

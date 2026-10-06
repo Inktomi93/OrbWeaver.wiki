@@ -6,6 +6,10 @@ Alpha means rough edges. These are the ones I know about, each with a way around
 
 **A model on your own server that reports no context size is assumed to have 8,192 tokens.** Orbweaver trims history to that, and the **context window** row under **Advanced** says **(assumed)**. Ollama does report the window it uses, but only when the model's Modelfile sets `num_ctx` or the model is loaded. Otherwise press **Override** on **context window** under **What this server accepts** and type the real one.
 
+## Game mode
+
+**Gemini can exhaust a short reply budget when the game state travels in the reply.** A game turn can stop before producing a usable reply or miss a requested state update. Try **Separate pass** under **Delivery model** in the host's **Game** tab. If you keep **In the reply**, allow more output space in the preset rather than assuming the ordinary short-reply budget is enough. Check **Game actions on this turn** and correct or resync missing state. See [[RPG mode|RPG-Mode]].
+
 ## Insights
 
-**Spending figures are partial, not your provider bill.** Some background work is missing from the totals, and portable export and restore do not preserve image or compaction spending history. Read **Accounting coverage** beside the figures before relying on them. See [[Stats and Insights|Stats-and-Insights]].
+**Spending figures are partial, not your provider bill.** Some background work is missing from the totals. Backup and restore preserve image-generation history, but not embedding or compaction spend history. Read **Accounting coverage** beside the figures before relying on them. See [[Stats and Insights|Stats-and-Insights]].
