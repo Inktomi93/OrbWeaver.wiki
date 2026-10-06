@@ -101,13 +101,13 @@ In **Settings** they're all under **Plugins**. A plugin is the thing you install
 
 ## Build your own
 
-<!-- launch-change: template repos and SDK types published at launch; both template repos and the Orbweaver repo are private today, and the repos are not yet marked as GitHub templates, which "Use this template" needs -->
-Start from one of two template repositories on GitHub. [`orb-plugin-template`](https://github.com/Inktomi93/orb-plugin-template) is for plugins that work behind the scenes: tools, commands and settings panels. [`orb-plugin-template-scripted-ui`](https://github.com/Inktomi93/orb-plugin-template-scripted-ui) is for plugins with their own visuals, and includes an isolated-frame example.
+Start from one of two template repositories on GitHub. [`OrbWeaver-plugin-template`](https://github.com/Inktomi93/OrbWeaver-plugin-template) is for plugins that work behind the scenes: tools, commands and settings panels. [`OrbWeaver-plugin-template-scripted-ui`](https://github.com/Inktomi93/OrbWeaver-plugin-template-scripted-ui) is for plugins with their own visuals, and includes an isolated-frame example.
 
 1. On GitHub, press **Use this template** to make your own copy.
-2. Give the plugin its own ID, name and version in `manifest.json`, then write your code. The template's guide covers the hooks and what each permission allows.
-3. Run the template's build, and commit your source together with the generated files it produces. Orbweaver installs the generated files and never runs your build.
-4. Paste your public repository's address under **Install from Git**, review what it asks for, and switch it on.
+2. Run `pnpm install` in your copy. It downloads the versioned SDK and authoring toolchain from OrbWeaver's public release.
+3. Give the plugin its own ID, name and version in `manifest.json`, then write your code. The template's guide covers the hooks and what each permission allows.
+4. Run the template's build, and commit your source together with the generated files it produces. Orbweaver installs the generated files and never runs your build.
+5. Paste your public repository's address under **Install from Git**, review what it asks for, and switch it on.
 
 To ship a change, raise the version in `manifest.json` and push. Anyone who installed from Git sees it under **Check for updates**.
 

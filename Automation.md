@@ -100,7 +100,7 @@ Chips are one-tap suggestions in the chat. Everyone in the room sees them, not j
 
 ## Library-wide rules and the rate limit
 
-Open **Settings**, then **Automation**. **Library-wide rules** watch your whole library with no chat open. **Living library** is the one on the list: when a character's card changes, it paints a fresh portrait. It works from the card's avatar, so a card without one can't be painted, and the rule's Recent activity shows the error.
+Open **Settings**, then **Automation**. These rules belong to your account; you do not need server-admin access. **Library-wide rules** watch your own library with no chat open. **Living library** is the one on the list: when a character's card changes, it paints a fresh portrait. It works from the card's avatar, so a card without one can't be painted, and the rule's Recent activity shows the error.
 
 **Rate limit** is where you set **Runs per hour** for all your library-wide rules together. It doesn't cover chat rules. Those have fixed limits: every rule has an hourly limit, and each room has a ceiling across its rules. A rule that hits a limit isn't broken; its Recent activity says **Rate-capped**. Chat rules that cost a model call also have an **Offer to run it when rate-capped** switch, on by default. Library-wide rules never raise that offer.
 
