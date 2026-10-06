@@ -12,9 +12,9 @@ One dude built this and it's an alpha. I mean both. It is also a love letter to 
 
 | You are... | Start here |
 | - | - |
-| New to AI roleplay | [[Install]] → [[Connect a model|Connect-a-Model]] → [[Your first chat|Your-First-Chat]] |
-| Coming from SillyTavern | [[Install]] → [[Coming from SillyTavern|Coming-from-SillyTavern]] |
-| Hosting for friends | [[Install]] → [[Share with friends|Share-with-Friends]] |
+| New to AI roleplay | [Install](https://github.com/Inktomi93/OrbWeaver/wiki/Install) → [Connect a model](https://github.com/Inktomi93/OrbWeaver/wiki/Connect-a-Model) → [Your first chat](https://github.com/Inktomi93/OrbWeaver/wiki/Your-First-Chat) |
+| Coming from SillyTavern | [Install](https://github.com/Inktomi93/OrbWeaver/wiki/Install) → [Coming from SillyTavern](https://github.com/Inktomi93/OrbWeaver/wiki/Coming-from-SillyTavern) |
+| Hosting for friends | [Install](https://github.com/Inktomi93/OrbWeaver/wiki/Install) → [Share with friends](https://github.com/Inktomi93/OrbWeaver/wiki/Share-with-Friends) |
 
 ## Play together
 

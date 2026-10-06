@@ -10,9 +10,9 @@ A prompt is assembled from six kinds of content. The Preview tab (below) shows t
 | - | - |
 | **System** | The preset's own instructions, such as the main prompt and the post-history instruction. |
 | **Cards** | Each seated character's description, personality, scenario and dialogue examples, plus your persona. |
-| **World info** | The entries from your world books that apply to this turn: always-on entries, plus the ones whose keywords came up in recent messages. → [[Lorebooks]] |
+| **World info** | The entries from your world books that apply to this turn: always-on entries, plus the ones whose keywords came up in recent messages. → [Lorebooks](https://github.com/Inktomi93/OrbWeaver/wiki/Lorebooks) |
 | **Steering** | Everything that nudges this one turn: memories recalled for the moment, passages from attached documents, a character card's author's note, notes the host adds under **Injections** in the **This chat** tab, and the direction you typed before pressing a reply button such as **Try another reply**. |
-| **Game state** | In a game, the current state of the story: stats, trackers, the scene, quests. Only present when game mode is on. → [[RPG mode|RPG-Mode]] |
+| **Game state** | In a game, the current state of the story: stats, trackers, the scene, quests. Only present when game mode is on. → [RPG mode](https://github.com/Inktomi93/OrbWeaver/wiki/RPG-Mode) |
 | **History** | The conversation itself, newest messages last. |
 
 Memory counts as steering. It's the older part of the story, brought back when it matters. → [[How memory works|How-Memory-Works]]
