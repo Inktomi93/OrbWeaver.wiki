@@ -6,7 +6,7 @@ Orbweaver is a self-hosted AI roleplay app with real-time multiplayer: multiple 
 
 It runs on your own machine. Your characters, chats and keys stay there.
 
-One dude built this and it's an alpha. I mean both. It is also a love letter to SillyTavern. → [[Credits]]
+One dude built this and it's an alpha. It is also a love letter to SillyTavern. → [[Credits]]
 
 ## Pick your path
 
