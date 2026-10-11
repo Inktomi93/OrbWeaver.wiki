@@ -73,10 +73,11 @@ Open **Settings** and go to **Personas**. **New persona** makes one, and each ro
 
 ### Pick who you play as
 
-- The **pin** on a row sets your default persona. The default is what you fall back to when nothing else decides.
-- Your avatar opens the persona switcher. Choose a persona. With a chat open, you can apply the switch **Everywhere** (chats you start from then on) or to **This chat** only.
+- The **pin** on a row sets your default persona, the one a new chat falls back to when nothing else decides. Press a pinned pin again to clear it, and **Undo** in the notice puts it back. On a phone, **Set as default** and **Clear default** are in the row's menu.
+- Your avatar opens the persona switcher. A check marks who you're playing as, a card icon marks who this chat's card calls you, and the pin marks your default. **Edit** on a row opens that persona's editor.
+- With a chat open, picking a persona switches who you play in that chat right away, the same as in SillyTavern. **Everywhere** also makes it your persona for chats you start from then on; **This chat** changes only this chat.
 - A new chat starts you as the persona connected to the character (one-on-one chats with exactly one connected), then the persona you're currently playing as, then your default.
-- With a chat open, **Re-attribute your messages here** in the switcher, or **Restamp my messages to this persona** in Settings under Personas, **This chat**, relabels every line you wrote in that chat. Your words stay as they were. Replies keep the names they were written with.
+- With a chat open, **Restamp my messages to this persona**, in the switcher or in Settings under Personas, **This chat**, relabels every line you wrote in that chat. Your words stay as they were. Replies keep the names they were written with.
 - Switched personas partway through? Open the three-dot menu on one of your own messages and choose **Reattribute from here**. Your lines from that message on take your current persona's name, and earlier lines stay as they were. If you have no persona picked for the chat, pick one first; your messages carry whatever persona your seat has.
 - **This chat** in Settings also shows who the card sees you as. It's set when the chat opens, and the host can re-pin it.
 

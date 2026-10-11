@@ -26,7 +26,8 @@ The check states the rules before anything happens:
 
 - Nothing you already have is updated or deleted. The one thing that changes is your settings, which an Orbweaver backup's settings merge into.
 - Anything already in your library (the same card, world book, theme, preset or persona, judged by content) is skipped and reported as "already in your library", so running the same import twice doesn't duplicate it.
-- A world book, theme, preset or persona that shares a name with a different one of yours lands beside it under a numbered name: "Name 2" for themes, presets and personas, "Name (2)" for world books. Your original isn't touched.
+- A world book, theme or preset that shares a name with a different one of yours lands beside it under a numbered name: "Name 2" for themes and presets, "Name (2)" for world books. Your original isn't touched.
+- A persona in your SillyTavern folder that shares a name with a different persona of yours is asked about first. The check says what differs and offers **Merge into your existing persona**, which is preselected and keeps yours as it is, or **Keep both**, which adds the import under the next free name such as "Name 2". Chats from that folder follow the persona you kept. A persona restored from an Orbweaver backup still lands beside yours under a numbered name.
 - Characters are matched on the card's text plus its art. Two different cards that share a name stay two characters, the same text with different art is a separate alt-art character, and a JSON card followed by its PNG attaches the art to the character you already have.
 - Imported presets get "(OpenAI)" after their name and imported themes get "(SillyTavern)".
 

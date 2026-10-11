@@ -20,7 +20,7 @@ You land in the chat with the character's greeting (if the card has one) already
 
 You can also press **New** in the Chats list, or type `/new-chat` in the message box. Those open a picker where you tick the characters you want. Tick one for a normal chat or several for a group chat, then start it, or choose **Blank chat** to start with no character at all. → [[Rooms and group chats|Rooms-and-Group-Chats]]
 
-The message box has a quiet line that starts with **Next reply:**. It names the connection and model the next reply will use, or says it's the host's connection when you're a guest in someone else's chat. If no chat connection is set, the line links to where you pick one, and Send stays off until you do.
+If no chat connection is set, a quiet line under the message box links to where you pick one, and Send stays off until you do. The same line comes back whenever a reply can't be sent, saying why and how to fix it. The model that wrote a reply can show with that message's actions; **Message details & actions** in your chat display settings controls it.
 
 ## Send a message
 

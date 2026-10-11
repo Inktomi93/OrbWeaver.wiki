@@ -29,7 +29,7 @@ Press **Finish**. Whichever connection you picked gets **Allow background work**
 
 For any other connection, open **Model roles** in the same place and pick the roles it should do. If a connection should handle more than chat, its menu has **Use this connection for everything it can serve**. It sets every role the connection can do to this connection in one go, replacing what those roles were set to, and the menu lists the roles first. If that includes **Text embedding**, your library gets indexed again. Roles that run in the background are skipped unless the connection has **Allow background work** on. You can change any of them afterwards.
 
-Once Chat is set, the message box shows a **Next reply:** line naming the connection and model that will answer. In a room someone else hosts, it says the reply comes from the host's chat connection instead.
+Once Chat is set, the line under the message box goes away. It only comes back to say why a reply can't be sent. The model that wrote a reply can show with that message's actions.
 
 About keys and models:
 
