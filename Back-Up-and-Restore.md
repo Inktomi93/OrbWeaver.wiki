@@ -48,7 +48,7 @@ Open **Settings**, then **Backup & Restore**, then **Export**. Tick what you wan
 - **Not in it:** anything not listed above, including model connections and saved keys, model roles, accounts and passwords, and plugins. Memory summaries are not exported either. The Memory switch comes along with your settings. With Memory on, the import report offers **Build memory for imported chats** and shows the estimated model-call count before you confirm. Skip it and each chat builds its memory at its next reply. You can also run **Memory backfill** from **Jobs**. Summaries run on your Utility model, so connect one before starting that work.
 - **Whose library:** the account you are signed in as. On a shared install, each person exports their own.
 
-Keep **Image generation history** selected if you want your generated pictures' recorded details to travel. The export does not preserve embedding or compaction spend history. See [[Stats and Insights|Stats-and-Insights]] for the accounting limits.
+Keep **Image generation history** selected if you want your generated pictures' recorded details to travel. A whole-library export also carries the cost records for compaction, captioning and prompt extraction. The log of embedding calls is not carried, so embedding spend history starts fresh after a restore. See [[Stats and Insights|Stats-and-Insights]] for the accounting limits.
 
 The zip carries no credentials, but it does hold your chats and personas, so treat it as private. It also cannot restore a lost install on its own. You will connect your models again afterward ([[Connect a model|Connect-a-Model]]).
 

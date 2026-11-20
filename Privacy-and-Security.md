@@ -79,6 +79,8 @@ If you move an existing install to single sign-on, use **Link SSO identity** in 
 
 Single sign-on and the login proxy need settings that the setup questions don't collect. → [[Install]]
 
+**Locked out of a single sign-on or proxy install.** In production, setting `AUTH_FALLBACK=owner` under one of those modes is refused at start: behind a proxy on the same machine every request arrives from loopback, so everyone would be the owner. For an on-machine recovery session you can acknowledge the risk with `AUTH_BREAK_GLASS=true` together with `AUTH_FALLBACK=owner`. Orbweaver logs a loud security warning while it's on. Remove both when you're done. The setting accepts only `true` or `false`.
+
 The sign-in page also has a resident spider weaving a web behind the card. The silk rings where your cursor or thumb crosses it, and the spider comes over to look. It's decoration only, and it stays still if your system asks for reduced motion.
 
 ## What "just me" protects
@@ -126,7 +128,7 @@ That code is sandboxed: no cookies, no storage, no access to the app or to other
 
 Two settings turn cards down:
 
-- **For one character:** open its **Trust** tab and set **HTML rendering** to **Render HTML** (rich HTML and card styling, no scripts) or **Untrusted** (plain, sanitized text). A character on **Inherit default**, which is every character until you change it, gets **Interactive**.
+- **For one character:** open its **Trust** tab and set **HTML rendering** to **Rich HTML** (rich HTML and card styling, no scripts) or **Plain text** (plain, sanitized text). A character on **Inherit default**, which is every character until you change it, gets **Interactive**.
 - **For yourself:** turn off **Run story-card scripts** under **Chat behavior** → **Message handling** in your settings. Every card then shows without its scripts in your browser, including cards in rooms other people host. A card already open stops at its next load.
 - **For everyone:** an admin switches off **Let interactive cards run their own scripts** under **Media & trust**. That's the off-switch. Orbweaver checks it every time a card loads, so a card already on screen loses its scripts the next time it loads.
 
@@ -150,7 +152,7 @@ A backup is a copy of your data, so it holds everything the data folder does.
 
 - **Your provider's handling of your prompts is theirs.** See the note under the table above.
 - **Story features aren't security boundaries.** Characters keeping secrets, or remembering only their own scenes, shape the story. The model still gets what it needs to write the reply, and the host can look behind them.
-- **Installing downloads other people's code.** Both the Docker build and `pnpm install` fetch the app's dependencies from the package registry. The project pins their exact versions in a lockfile, runs install scripts only for the few packages on an allowlist (`allowBuilds` in `pnpm-workspace.yaml`), and, with named exceptions, waits a day (`minimumReleaseAge`) before adopting a brand-new release. They are still other people's packages.
+- **Installing downloads other people's code.** Both the Docker build and `pnpm install` fetch the app's dependencies from the package registry. The project pins their exact versions in a lockfile, runs install scripts only for the few packages on an allowlist (`allowBuilds` in `pnpm-workspace.yaml`), and waits a day (`minimumReleaseAge`) before adopting a brand-new release. That wait has no exceptions. They are still other people's packages.
 - **A file on your disk is only as private as your disk.** See the encryption note under [Where your data lives](#where-your-data-lives).
 
 Found a security problem? Report it privately through [GitHub Security Advisories](https://github.com/Inktomi93/orbweaver/security/advisories/new) rather than a public issue.

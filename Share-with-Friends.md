@@ -6,7 +6,7 @@ A fresh install has no login and answers only on the computer it runs on. Friend
 
 ## What changes when friends join
 
-- **Your models do the work.** In a room you host, every reply comes from your **Chat** model. Memory summaries run on your **Utility model**. Smart normally uses your **Rerank** model, which runs locally by default, or Utility when you choose **Use the Utility model instead**. Friends need no key of their own, and they can't pick a different model for your room. In your room their **Next reply:** line reads "the host's chat connection". → [[Connect a model|Connect-a-Model]]
+- **Your models do the work.** In a room you host, every reply comes from your **Chat** model. Memory summaries run on your **Utility model**. Smart normally uses your **Rerank** model, which runs locally by default, or Utility when you choose **Use the Utility model instead**. Friends need no key of their own, and they can't pick a different model for your room. The chat page doesn't name your model or connection to them. The **Next reply:** line under their message box shows only when they can't send, and if you haven't set a Chat connection it reads "the host has no chat connection set". → [[Connect a model|Connect-a-Model]]
 - **Your computer has to stay on.** Friends can only play while Orbweaver is running on your machine.
 - **Memory follows the host.** In a shared room, your **Remember earlier in long chats** switch is the one that counts. → [[How memory works|How-Memory-Works]]
 - **Memory is off until you switch it on, and it needs a Utility model.** Turning it on tells you what it costs first. Without a Utility model, memory summaries stay paused for the whole room.
@@ -130,17 +130,32 @@ A sign-in on your network is plain http, so the password travels unencrypted, an
 
 This one is for people who already have a public IP address and a router they control. In a password sign-in, the **Share over the internet** card also has an **HTTPS at your public address** block. Orbweaver gets a free Let's Encrypt certificate for your IP address and renews it by itself, so friends sign in over https with no relay.
 
+Before you start: the server has to listen beyond this computer. If `BIND_HOST=127.0.0.1` is set in the server's environment, **Get a certificate** is refused with "This server listens on this machine only, so your router cannot forward to it. Remove BIND_HOST=127.0.0.1 from the server's environment and restart it first." Remove that setting, restart, and press it again.
+
 1. On your router, forward port 443 to the card's **https port on this machine** and port 80 to its **Challenge port on this machine**. The card suggests 8443 and 8080. Port 80 only answers Let's Encrypt's check, and only while a certificate is being issued.
 2. Enter the public address your router shows and press **Get a certificate**. Doing so accepts Let's Encrypt's Subscriber Agreement.
 3. When the card says **https on**, send friends the https address it shows.
 
 It can't work for a home address (192.168.x.x, 10.x.x.x) or a carrier-shared one (100.64.x.x). If the check fails, the box keeps answering on plain http with a warning, and you can fix the forwarding and try again or press **Turn off https**. Orbweaver has to be reachable beyond your own computer, so it doesn't work with `pnpm share` on a "just me" install. If the link works for you, use the link.
 
+## A lasting address in Docker: your own Cloudflare Tunnel
+
+The link from **Start sharing** changes every time. If you own a domain on Cloudflare and want a stable address, run a named tunnel as a second container with the overlay `docker/compose.cloudflared.yaml`. The tunnel dials out to Cloudflare, so no router port opens.
+
+1. In the Cloudflare dashboard (Zero Trust, Networks, Tunnels), create a tunnel, copy its token, and add a public hostname whose service is `http://orbweaver:8788`.
+2. Switch Orbweaver to a password sign-in with the three lines from [In Docker](#in-docker). Every tunnelled request carries forwarding headers, so under "just me" it is never the owner and answers 401.
+3. In `docker/orbweaver.local.env`, set `ALLOWED_HOSTS=<the public hostname>`. Orbweaver refuses a name it doesn't know. Use a dot-led suffix only for a domain whose DNS you control.
+4. Start it: `CLOUDFLARE_TUNNEL_TOKEN=<your tunnel token> docker compose -f docker-compose.yaml -f docker/compose.cloudflared.yaml up -d`.
+
+The token sits in the container's environment, where `docker inspect` can read it. The overlay's header shows how to keep it in a file instead. The repository's `docker/README.md` has the full recipe under "From the internet: a tunnel".
+
 ## Stay safe
 
 - **Never forward a router port to Orbweaver's own port.** Your password would cross the internet in plain http. The link and the HTTPS option are the ways in. The HTTPS option forwards only to the two separate ports the card names.
 - **Anyone with the link reaches your sign-in page.** Only an account gets past it, and sign-in attempts are throttled. Share the link with people you trust, and keep sign-up links short-lived.
 - **The link runs through Cloudflare's free quick tunnel**, so your friends' traffic passes through Cloudflare on the way to your computer.
+- **You can limit who reaches the server at all.** `IP_ALLOWLIST` is a comma list of address ranges in the server's settings. A request from outside the list gets an empty 403 before any sign-in work. Loopback and private-network addresses are always let through, so it doesn't lock you out at home. Behind a proxy, Orbweaver sees the proxy's address, so list the proxy's, not your laptop's.
+- **A locked-down outbound firewall breaks the first share.** The relay program downloads once from `github.com`, which sends the file on from `release-assets.githubusercontent.com`. Allow both hosts, or the download fails.
 - **Plain http gets a warning.** The sign-in page tells people when their password isn't encrypted, as a warning on a private network and a stronger one on a public address.
 - **Don't put a proxy or tunnel in front of "just me".** A relayed visitor is never the owner, so everything answers 401. Switch to a password sign-in first.
 

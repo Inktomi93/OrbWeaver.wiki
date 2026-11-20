@@ -12,4 +12,4 @@ Alpha means rough edges. These are the ones I know about, each with a way around
 
 ## Insights
 
-**Spending figures are partial, not your provider bill.** Some background work is missing from the totals. Backup and restore preserve image-generation history, but not embedding or compaction spend history. Read **Accounting coverage** beside the figures before relying on them. See [[Stats and Insights|Stats-and-Insights]].
+**Spending figures are partial, not your provider bill.** Some background work is missing from the totals. Backup and restore preserve image-generation history and the compaction, captioning and prompt-extraction cost records, but not the log of embedding calls. Read **Accounting coverage** beside the figures before relying on them. See [[Stats and Insights|Stats-and-Insights]].
