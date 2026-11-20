@@ -6,7 +6,7 @@ Each setting explains itself in the app, so this is about the tasks.
 
 Open **Presets**. A fresh install has one preset, the built-in default. Press **New** to start another, or **Duplicate** a row from its menu to start from one you like.
 
-Exactly one preset is active. It's the one the next reply is written with. Press the activate dot on a preset's row to make it active, and Orbweaver confirms with a notice. A room always writes with its host's active preset, so in a shared chat the host's choice applies to everyone. The one per-room exception is a game's GM voice. → [[RPG mode|RPG-Mode]]
+Exactly one preset is active. It's the one the next reply is written with. Press the activate dot on a preset's row to make it active. Its dot reads as checked right away, and Orbweaver shows no notice. A room always writes with its host's active preset, so in a shared chat the host's choice applies to everyone. The one per-room exception is a game's GM voice. → [[RPG mode|RPG-Mode]]
 
 Changes save as you make them.
 
@@ -40,6 +40,8 @@ If the preset editor warns about changing content before **Chat history**, revie
 ## Tune sampling
 
 The **Params** view holds the **Quality** dial and the sampling and reasoning controls. Sampling and reasoning show only the controls your Chat model supports, so connect and select a Chat model first. Until then, those parts wait. → [[Connect a model|Connect-a-Model]]
+
+**Max output tokens** is how long a reply may run. Leave it blank and replies stop at 2,048 tokens, the app's default, however much the model could write, or at the model's own limit when that is lower; the row says what a blank sends. A reasoning model spends part of that budget thinking, so a small number can leave little or no room for the reply. Set a number for longer replies; it can't go past the limit the connection reports (see [[Connect a model|Connect-a-Model]]).
 
 Check **Editing for Chat role** before changing a preset for your story. **Connection in view** changes the readout only; it does not switch your Chat connection or the editor's target.
 

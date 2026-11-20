@@ -22,7 +22,7 @@ Open a rule to find:
 
 ## Write your own rule
 
-Beside **Add a rule** is **Custom rule**, which opens the rule editor:
+Beside **Add a rule** is **Write your own**, which opens the rule editor:
 
 - **Rule name** and **Description**.
 - **When**: the event the rule runs on. Only the events it can use are listed.

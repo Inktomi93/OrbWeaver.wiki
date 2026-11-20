@@ -26,7 +26,7 @@ Some examples call a model in the background. Those lines are called out below. 
 | **Scene Chips** | After a long reply in the story, offers a few quick-reply chips you can edit before sending. | Rooms you host only, and everyone in the room sees the chips. The closest thing to SillyTavern Quick Replies. → [Coming from SillyTavern](https://github.com/Inktomi93/OrbWeaver/wiki/Coming-from-SillyTavern) |
 | **Pocket Arcade** | A playable 2048 beside the chat, for while the narrator types. | Draws in an isolated frame, which carries a stronger warning. See below. |
 
-**Research Familiar setup.** Open **Settings → Plugins → Research Familiar → Choose lore book** and select one of your books. Then attach that book to each room where you want lookup results, using **This chat → World books**. Choosing the book does not attach it. `((clip: topic))` saves to your Databank and needs no lore-book destination.
+**Research Familiar setup.** Open **Settings → Plugins → Research Familiar → World book** and select one of your books. Then attach that book to each room where you want lookup results, using **This chat → World books**. Choosing the book does not attach it. `((clip: topic))` saves to your Databank and needs no lore-book destination.
 
 ## Install a plugin
 
@@ -96,7 +96,7 @@ In **Settings** they're all under **Plugins**. A plugin is the thing you install
 ## What a plugin can't do
 
 - It only does what you approved. Anything that changes a room needs you to host that room. In someone else's room it is refused, or can only ask the host to confirm.
-- It can't repaint the app's own screens or put its own buttons in the app's top bar.
+- It can't repaint the app's own screens. A plugin can put a command in the top bar, but the app draws that control itself: the plugin picks only a label and one of the app's icons, and the app shows which plugin it belongs to.
 - SillyTavern extensions don't run in Orbweaver, and the SillyTavern import doesn't bring them over. Plugins use Orbweaver's own, smaller set of hooks. STscript doesn't run here either; macros cover the text side, and a plugin is how you'd build custom buttons or behavior. Want a provider that isn't in the list? Cool, go make the plugin for it. :D
 
 ## Build your own

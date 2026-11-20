@@ -53,7 +53,7 @@ The whole-profile import handles every type below. Several types also have their
 | Personas | Yes | No: **Restore a persona from an Orbweaver backup file** takes Orbweaver backups only; a SillyTavern persona has no file of its own |
 | Chat Completion presets | Yes | Yes: **Import a preset** on the Presets page |
 | World Info files | Yes | Yes: **Import a world-info book** on the World Info page |
-| Regex scripts | Yes (global ones; scripts carried by a card or preset come with it) | Yes: **Import a regex script** on the Regex page |
+| Regex scripts | Yes (global ones; scripts carried by a card or preset come with it, except one that breaks the script limits, which the report names) | Yes: **Import a regex script** on the Regex page |
 | Themes | Yes | Yes: **Import a theme file** in Looks |
 
 ### Characters
@@ -86,7 +86,7 @@ Entry basics carry over and work: keywords, content, constant (always on) and se
 
 ### Regex scripts
 
-Global scripts import with the profile, scripts that rode along on a card or a preset come in with it, and a raw SillyTavern script file goes in through **Import a regex script** on the Regex page. The report accounts for all three.
+Global scripts import with the profile, scripts that rode along on a card or a preset come in with it, and a raw SillyTavern script file goes in through **Import a regex script** on the Regex page. The report accounts for all three. One limit applies: a script whose find pattern or replacement is longer than Orbweaver stores, or whose find pattern costs too much to compile, is refused rather than imported. The report names each refused script and says why, for instance that its find pattern is over the character limit, and the rest of the import carries on. A script whose find pattern doesn't compile at all comes in switched off.
 
 ### Themes, backgrounds and display preferences
 
@@ -105,7 +105,7 @@ Themes are converted to Orbweaver themes, which carry colors: text, background, 
 | Regex extension | **Regex scripts** |
 | Data Bank | **Databank** |
 | Quick Replies | No equivalent; the nearest thing is an example plugin |
-| STscript | **Macros**: 68 built-in, including if/else and chat and global variables, plus your own |
+| STscript | **Macros**: built-in ones including if/else and chat and global variables, plus your own |
 | Extensions | **Plugins** |
 | Author's Note | An injection (**Injections** in **This chat**) |
 | Join or swap character cards | **Each character sees only their own card** (the nearest match, under **Advanced**, Per-speaker only: off puts every card in the prompt, like join; on is like swap) |
@@ -133,7 +133,7 @@ Themes are converted to Orbweaver themes, which carry colors: text, background, 
 ## What isn't supported
 
 - **Text Completion, KoboldAI and NovelAI presets, and Context, Instruct and System Prompt templates.** There's no text-completion mode, by design: replies go through a chat API. Local models work through the OpenAI-compatible chat endpoint your server already has. Ollama, LM Studio and vLLM have their own entries, and anything else that serves an OpenAI-style chat endpoint goes through Custom OpenAI-compatible. The import report lists these files, and the Presets import refuses a non-Chat-Completion file with a clear message.
-- **STscript.** Your STscripts don't run here. Orbweaver has its own macro language instead: 68 built-in macros including if/else, chat variables (setvar, getvar, addvar, incvar) and global variables, plus macros you write yourself with arguments, typed inputs and seeded random picks. Presets, games and plugins can define macros, a macro can never override a built-in, and the preset editor has a macro browser. For things that should happen on their own, Automation is an event-driven rule engine rather than a script. → [[Presets and prompts|Presets-and-Prompts]], [[Automation]]
+- **STscript.** Your STscripts don't run here. Orbweaver has its own macro language instead: built-in macros including if/else, chat variables (setvar, getvar, addvar, incvar) and global variables, plus macros you write yourself with arguments, typed inputs and seeded random picks. Presets, games and plugins can define macros, a macro can never override a built-in, and the preset editor has a macro browser. For things that should happen on their own, Automation is an event-driven rule engine rather than a script. → [[Presets and prompts|Presets-and-Prompts]], [[Automation]]
 - **Quick Replies.** You can't author buttons in the app. Imported Quick Reply sets are listed in the report as not imported. The closest thing is the example plugin Scene Chips. It ships turned off; once you allow it and switch it on, it offers a few suggested replies after a long narrator beat that you can edit before sending. A plugin is how you'd build your own. Orbweaver's guided replies and steering grew out of the Guided Generations Quick Reply set. → [[Plugins]], [[Credits]]
 - **Some advanced World Info activation settings.** The entry editor has title, content, a note, keyword triggers, enabled, always include, priority, fire mode, position, and injection at a depth in history. It has no secondary keys, probability, sticky, cooldown or delay, recursion, inclusion groups, per-entry scan depth, or switch for regex keys (imported regex keys keep working). Importing keeps that data on the entry and exporting hands it back, but nothing uses it, so an imported entry fires on its keywords alone. The scan depth and token budget are global World Info settings, not per entry.
 - **Data Bank files and character gallery images.** The report counts them, but they aren't imported yet. Add the files to **Databank** by hand.

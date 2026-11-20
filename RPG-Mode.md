@@ -141,7 +141,7 @@ To be surprised when playing solo, turn off **Let me reveal hidden content**. Th
 
 The story can answer with in-world pages like a letter, a wanted poster or a ship's terminal, shown in a locked-down frame. **Immersive HTML cards** in the **Game** tab turns the idea on or off (it's on by default), and the **Cards** views in **Scene** and **Journal** keep every one in the chat.
 
-Cards you can click through work out of the box. **Let interactive cards run their own scripts** in the system settings is on by default, and every character starts on **Inherit default**, which counts as **Interactive**. If an admin switches that off, or the character who made the card has **HTML rendering** set to **Render HTML** or **Untrusted** in their **Trust** tab, you still get the card, just without moving parts. → [[Privacy and security|Privacy-and-Security]] The game's **Allow interactivity in cards** setting only decides whether the model is asked for them.
+Cards you can click through work out of the box. **Let interactive cards run their own scripts** in the system settings is on by default, and every character starts on **Inherit default**, which counts as **Interactive**. If an admin switches that off, or the character who made the card has **HTML rendering** set to **Rich HTML** or **Plain text** in their **Trust** tab, you still get the card, just without moving parts. → [[Privacy and security|Privacy-and-Security]] The game's **Allow interactivity in cards** setting only decides whether the model is asked for them.
 
 ## The Game tab at a glance
 

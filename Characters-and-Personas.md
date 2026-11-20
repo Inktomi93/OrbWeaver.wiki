@@ -55,7 +55,7 @@ Open a character and its panel has six tabs.
 - **Links** is where you **Link a book** (a world book) and **Connect a persona**. A new one-on-one chat with a character starts with their connected persona, if exactly one persona of yours is connected.
 - **Look** gives the character their own colors, bubble colors, font, corner radius and background. When a chat is just you and that one character, the chat wears it; rooms with other people or more characters keep your own theme. **Save as theme...** copies it into your theme list, and **Start from a theme...** goes the other way. → [[Themes]]
 - **History** is a version log. **Snapshot now** saves the card as it is. **Restore** puts a snapshot back after a confirm, and snapshots the current card first so you can undo the restore. There is no side-by-side comparison before you restore. The card is also snapshotted before the Refinery applies changes to it.
-- **Trust** has two per-character controls, **External media** (inherit the default, **Allow** or **Forbid**) and **HTML rendering** (**Untrusted**, **Render HTML** or **Interactive**). The system-wide **Block external media** setting always wins over **External media**. A character on **Inherit default** gets **Interactive**, so its cards run their own scripts in a locked-down frame. Pick **Render HTML** or **Untrusted** to stop that for one character. An admin can stop it for everyone by turning off **Let interactive cards run their own scripts** in System settings. Then a character set to **Interactive** shows the same as **Render HTML**, and one on **Inherit default** follows the admin's **Render rich HTML as trusted** setting. Changes apply the moment you make them. → [[Privacy and security|Privacy-and-Security]]
+- **Trust** has two per-character controls, **External media** (inherit the default, **Allow** or **Forbid**) and **HTML rendering** (**Plain text**, **Rich HTML** or **Interactive**). The system-wide **Block external media** setting always wins over **External media**. A character on **Inherit default** gets **Interactive**, so its cards run their own scripts in a locked-down frame. Pick **Rich HTML** or **Plain text** to stop that for one character. An admin can stop it for everyone by turning off **Let interactive cards run their own scripts** in System settings. Then a character set to **Interactive** shows the same as **Rich HTML**, and one on **Inherit default** follows the admin's **Render rich HTML as trusted** setting. Changes apply the moment you make them. → [[Privacy and security|Privacy-and-Security]]
 
 The **Character actions** menu also has **Duplicate**, **Archive** and **Open gallery**. **Open in Refinery** opens that card's Refinery session, resuming the newest open one if there is one. → [[Images]]
 
@@ -75,13 +75,23 @@ Open **Settings** and go to **Personas**. **New persona** makes one, and each ro
 
 - The **pin** on a row sets your default persona, the one a new chat falls back to when nothing else decides. Press a pinned pin again to clear it, and **Undo** in the notice puts it back. On a phone, **Set as default** and **Clear default** are in the row's menu.
 - Your avatar opens the persona switcher. A check marks who you're playing as, a card icon marks who this chat's card calls you, and the pin marks your default. **Edit** on a row opens that persona's editor.
-- With a chat open, picking a persona switches who you play in that chat right away, the same as in SillyTavern. **Everywhere** also makes it your persona for chats you start from then on; **This chat** changes only this chat.
-- A new chat starts you as the persona connected to the character (one-on-one chats with exactly one connected), then the persona you're currently playing as, then your default.
+- With a chat open, picking a persona switches who you play in that chat right away, the same as in SillyTavern. There's no choice between this chat and everywhere: the one pick moves your seat in this chat and also records that persona as the one you last played.
+- A new chat starts you as the persona connected to the character (one-on-one chats with exactly one connected), then your default, and only if you have no default, the persona you last played.
 - With a chat open, **Restamp my messages to this persona**, in the switcher or in Settings under Personas, **This chat**, relabels every line you wrote in that chat. Your words stay as they were. Replies keep the names they were written with.
 - Switched personas partway through? Open the three-dot menu on one of your own messages and choose **Reattribute from here**. Your lines from that message on take your current persona's name, and earlier lines stay as they were. If you have no persona picked for the chat, pick one first; your messages carry whatever persona your seat has.
 - **This chat** in Settings also shows who the card sees you as. It's set when the chat opens, and the host can re-pin it.
 
 In a shared room, everyone plays as their own persona. People who join start as their own current or default persona. → [[Rooms and group chats|Rooms-and-Group-Chats]]
+
+#### Three pointers, and which one wins
+
+Orbweaver tracks three things about who you are, and they're easy to mix up:
+
+- **Your seat in this chat** is who you are in this chat right now. Switching personas in a chat moves it, and only that chat's seat.
+- **Last played** is the persona you most recently switched to, in any chat. Every switch updates it.
+- **Your default** is the persona with the pin on its row. Only you set it, and a switch never changes it.
+
+When you start a chat, the persona is picked from those in this order: the one connected to the character, then your default, then the one you last played. That pick becomes your seat in the new chat and who the card calls you. So set a default, play a scene as someone else, and your next chat still starts as your default. Last played only decides when you have no default.
 
 ### The persona pin: who {{user}} is
 
