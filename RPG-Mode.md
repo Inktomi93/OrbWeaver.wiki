@@ -180,6 +180,6 @@ Friends join a game room like any other, see the same panel, and play from it. â
 ## What isn't there
 
 - **No automatic combat or success resolution.** You can roll ability checks with your saved modifiers, but the story decides their outcome.
-- **No maps.** The **Map** tab says "Maps are planned", and nothing behind it works yet.
+- **No maps.** The game panel has no map view and no Map tab.
 - **The journal groups by real date,** not in-story days.
 - **Shared state is the host's to edit.** Members can edit only their own title, level, description line and attributes, and nothing else in the game.

@@ -92,7 +92,7 @@ What else it does:
 
 - **Swaps are handled.** Once you've swapped, the pinned persona's description goes into the prompt as a fixed card-context block, so the character still knows who the card's "you" is while a different persona is speaking.
 - **No pin set**, or the pinned persona is gone: card text falls back to the active persona, so card macros never collapse to a literal "User".
-- **Forks.** The pin carries over if you own that persona. Otherwise it clears.
+- **Forks.** The pin carries over to the fork as it is. If nobody present in the fork owns that persona, the pin isn't cleared: it is held, and the card text still means that persona.
 - **Rooms.** With several humans in a room, the host picks which present player's persona the card means, and can re-pin it any time. Every player still plays as their own persona, and each present member's persona description goes into the shared prompt. → [[Rooms and group chats|Rooms-and-Group-Chats]]
 
 ## How game state changes

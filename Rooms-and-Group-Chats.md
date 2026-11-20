@@ -51,7 +51,7 @@ These work with any setting, and under **Only when I pick** with Per-speaker the
 
 In a character's menu, **Mute (name)** takes them out of the running: they won't be picked to speak. They're still in the room, and you can still call on them with **Make (name) speak next**. A **Muted** badge shows on their row. **Unmute (name)** brings them back. A mute button also appears when you point at their row.
 
-**Talkativeness...** in the same menu sets a character's chance, as a percent, to reply under **Natural** without being named. At 0% they reply only when you name them. Smart uses it only when it can't decide.
+**Talkativeness...** in the same menu sets a character's chance, as a percent, to reply under **Natural** without being named. At 0% the roll never picks them. They still reply when you name them, and if nobody at all would reply, one character is picked anyway. Smart uses it only when it can't decide.
 
 ## Let the characters talk to each other
 
@@ -96,7 +96,7 @@ A fresh Orbweaver is "just me": no login, one person, and no **Invite people** b
 
 ### The host pays
 
-Every reply in a room runs on the host's Chat model, including the ones your friends trigger. Memory summaries use the host's Utility model. Smart uses the host's Rerank model unless **Use the Utility model instead** is on. Friends don't need a model or a key of their own. If the host hasn't set a Chat model, friends see "The host has no chat connection set — ask them to choose one before sending." → [[Connect a model|Connect-a-Model]]
+Every reply in a room runs on the host's Chat model, including the ones your friends trigger. Memory summaries use the host's Utility model. Smart uses the host's Rerank model unless **Use the Utility model instead** is on. Friends don't need a model or a key of their own. If the host hasn't set a Chat model, friends see "The host has no chat connection set. Ask them to choose one before sending." → [[Connect a model|Connect-a-Model]]
 
 ### Invite someone
 
@@ -109,7 +109,7 @@ If a friend has no account yet, an admin can switch on **Let people without an a
 
 ### The notification bell
 
-The bell in the top bar is your inbox. A dot on it means something arrived since you last opened it; opening it clears the dot. Things wait there until you deal with them, so an invite sent while your friend is offline is there when they sign in.
+The bell in the top bar is your inbox. A dot on it means something is waiting: either unread, or still needing a decision. Opening the inbox marks things read, but an item that still needs a decision keeps the dot until you act on it. On a phone the inbox is in the **You** sheet, and the dot shows on the **You** tab. Things wait there until you deal with them, so an invite sent while your friend is offline is there when they sign in.
 
 - **Invites** have **Accept** and **Decline** right on the row. Accepting puts you in the room.
 - **Host handoffs** ("You've been nominated to host a chat") have **Accept** and **Dismiss**. Accept first shows what taking over the room copies into your own library, and you confirm from there.

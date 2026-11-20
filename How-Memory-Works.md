@@ -6,7 +6,7 @@ It recalls summaries rather than raw excerpts. Raw semantic retrieval over a lon
 
 Memory covers the stretch of a chat that no longer fits in the prompt. The most recent messages go to the model as they are, word for word. Memory is about everything before them.
 
-You don't write it by hand, and it isn't a world book. You don't pin notes or pick what to keep. It's built from what happened in the chat, in the background, and it only brings back what looks relevant to the moment you're in. If you want facts that are always true about your world, that's a job for [[world books|Lorebooks]].
+You don't write it by hand, and it isn't a world book. You don't pin notes or pick what to keep, though the host can strike a memory that's wrong (see [Striking a memory](#striking-a-memory)). It's built from what happened in the chat, in the background, and it only brings back what looks relevant to the moment you're in. If you want facts that are always true about your world, that's a job for [[world books|Lorebooks]].
 
 Memory has two halves:
 
@@ -96,6 +96,15 @@ Two limits to keep in mind:
 - **The detail is a fresh check.** It shows what recall would do with the room's current settings, which is usually what happened but isn't a recording of the last turn. The number on the icon is the real count from that turn.
 
 The detail is host-only. A member sees the count and the summary line.
+
+## Striking a memory
+
+Sometimes a summary gets something wrong, or recalls a scene you'd rather the story forgot. The room's **Memory** tab, next to **Members** and **This chat**, lists what the story remembers, in plain terms. You can also reach it from the recall indicator with **See what the story remembers**. The host can **Strike** any scene there, and the scene is left out of every reply from then on. A struck scene reads **Struck: left out of every reply**, and **Restore** puts it back.
+
+- **A struck scene stays out** even if the chat summarizes it again later: the row says **Summarized again since it was struck; it stays out**. A broader summary that retells a struck scene is left out too, with **Left out because it retells a struck scene**.
+- **If the messages a struck scene covered are hidden, deleted or moved,** it moves to **Struck scenes no longer in the story**. It leaves nothing out until the scene returns.
+- **Only the host can strike or restore.** A member reads the same list, struck scenes included, with no buttons.
+- **If the list changed while it was open,** the strike is refused with a note and the list refreshes. Press **Strike** again if the scene is still wrong.
 
 ## Personal memory in group chats
 
