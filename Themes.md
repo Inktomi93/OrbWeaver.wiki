@@ -36,7 +36,7 @@ Open **Background**. Pick **None** or an image in the grid; the bundled scenes a
 
 Once an image is picked you can set its **Fit**, **Scrim opacity** and **Image blur**. **Frosted glass** in **Effects** is the related setting for blurring panels over it.
 
-Backgrounds are images. The picker doesn't take video files.
+Backgrounds are normally images, but the app can also play a video (mp4 or webm) behind everything, muted and looping, in place of a still. A video entry in the grid has no thumbnail.
 
 A host can also give one chat its own background, from the **This chat** panel under **Host controls**, **Background**, or with **Set as background** on a generated image. A chat's background beats a character's, which beats yours. A chat's background applies while you are the only person in the room. A character's also needs that character to be the only one in the chat.
 

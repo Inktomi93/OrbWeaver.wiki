@@ -110,6 +110,7 @@ The game panel, and the automation and pictures that ride along with it.
 
 Where the library stops being a folder of PNGs you forgot about.
 
+- **Databank.** **Databank** is its own section in the rail, for reference documents. Add one with **Upload a file**, **Paste text** or **From a link**, then choose which chats and characters it feeds under **Use this document in**, or switch on **Use in every chat**. Documents are indexed, and relevant passages can reach the chats they feed. A document opens with its extracted text, its indexing status and where it is used, and the **Databank maintenance** commands (**Rebuild all documents**, **Re-read all documents**) are in the list's menu, for the owner.
 - **Library search.** One search box covers your whole library. Switch the target to find characters by meaning, past chat scenes by describing the moment, saved memory summaries, images by what they show or their caption, or plain keyword search on card text.
 - **Library overview.** The Corpus home shows your library at a glance: a map of visual families clustered from character portraits, story themes pulled from your chats, a keyword explorer, theme drift over time, characters you invested in then dropped, characters you never played, and a list of which analysis passes have run.
 - **One-click understanding pass.** One button reads your cards into genre, tone and pitch, builds memory for your existing chats, and groups chat summaries into story themes. A live progress bar lets you leave and come back.

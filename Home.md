@@ -92,6 +92,7 @@ I may have built an plugin system and isolation layer that is slightly insane. W
 - **Keepsake Camera** snaps a moment of the scene into a painted postcard for your album.
 - **Research Familiar** looks something up when you type `((lookup: topic))`. It searches your library and Wikipedia, then files what it finds into the room's lore.
 - **Pocket Arcade** is a playable 2048 in the side panel, for while the narrator types.
+- Three more, **Affinity Tracker**, **Draft Polish** and **Scene Chips**, complete the nine. The full list is on [[Plugins]].
 
 Want your own? Start from one of two template repositories, one for plugins that work behind the scenes and one for plugins with their own visuals, then install it straight from its Git link. Every plugin shows you what it wants to access before it runs and can only do what you approve. That's also the answer for a provider that isn't in the list. → [[Plugins]]
 

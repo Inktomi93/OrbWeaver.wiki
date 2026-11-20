@@ -21,6 +21,14 @@ The Refinery grew out of two SillyTavern extensions I wrote first, [CharacterToo
 
 The persona pin started as [PersonaPin](https://github.com/Inktomi93/SillyTavern-PersonaPin), a small extension that locked a card's `{{user}}` to the persona that opened the chat. Orbweaver does the same, built in. → [[Characters and personas|Characters-and-Personas]]
 
+## What ships with it
+
+Orbweaver ships nine example plugins: Affinity Tracker, Card Atlas, Draft Polish, Keepsake Camera, Oracle Deck, Pocket Arcade, Research Familiar, Scene Chips and Story Clocks. → [[Plugins]]
+
+Plugin authors start from one of two template repositories: [OrbWeaver-plugin-template](https://github.com/Inktomi93/OrbWeaver-plugin-template) for plugins that work behind the scenes, and [OrbWeaver-plugin-template-scripted-ui](https://github.com/Inktomi93/OrbWeaver-plugin-template-scripted-ui) for plugins with their own visuals.
+
+The repository has no separate NOTICE or attribution file. The code is under the GNU Affero General Public License in `LICENSE`, and the acknowledgements are on this page.
+
 ## Thank you
 
 To everyone who writes cards, presets, lorebooks and extensions and shares them for free: this hobby runs on you.
