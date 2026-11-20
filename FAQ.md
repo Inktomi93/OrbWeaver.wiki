@@ -4,7 +4,7 @@ Quick answers, each pointing at the page with the full story. If yours isn't her
 
 ### What do I need to run it, and does it work on my system?
 
-Linux, macOS and Windows all work. You install it with Docker or with pnpm, and you open it in your browser. There's no one-click installer. You don't need a graphics card, because Orbweaver doesn't run the language model itself. You point it at a model you pay for or a server you already run. → [[Install]]
+Linux, macOS and Windows all work. You install it with Docker or with pnpm, and you open it in your browser. On Linux and macOS one command installs it (`install.sh`), and on Windows you double-click `install.cmd`; there's no graphical installer program. You don't need a graphics card, because Orbweaver doesn't run the language model itself. You point it at a model you pay for or a server you already run. → [[Install]]
 
 ### Can I use it on my phone?
 
@@ -72,7 +72,7 @@ Just turn it on for a chat you host. A game starts in Freeform, with no dice and
 
 ### Can my friends play in the same scene?
 
-Yes. They open a link in their browser and join your room live. By default Orbweaver is "just me" with no login, so inviting friends takes a few steps: switch on password sign-in, set an owner password, turn on **Allow multiple humans** and **Discreet login**, then press **Start sharing** as the owner. The first time, it downloads a pinned copy of Cloudflare's relay tool, and the link changes each time you share. From source, answering **me and friends** at `pnpm start --setup` does the sign-in part, and `pnpm share` is a one-launch shortcut. → [[Share with friends|Share-with-Friends]], [[Rooms and group chats|Rooms-and-Group-Chats]]
+Yes. They open a link in their browser and join your room live. Group controls such as **Group behavior**, mute and speak next appear once the room has two or more characters, and only for the host; [[Rooms and group chats|Rooms-and-Group-Chats]] has the details. By default Orbweaver is "just me" with no login, so inviting friends takes a few steps: switch on password sign-in, set an owner password, turn on **Allow multiple humans** and **Discreet login**, then press **Start sharing** as the owner. The first time, it downloads a pinned copy of Cloudflare's relay tool, and the link changes each time you share. From source, answering **me and friends** at `pnpm start --setup` does the sign-in part, and `pnpm share` is a one-launch shortcut. → [[Share with friends|Share-with-Friends]], [[Rooms and group chats|Rooms-and-Group-Chats]]
 
 ### Who pays when friends play?
 
@@ -110,7 +110,7 @@ No, and it isn't trying to be. Orbweaver leans toward playing with friends in th
 
 ### What doesn't it do that SillyTavern does?
 
-Text-completion presets (by design: there's no text-completion mode), user-authored Quick Reply buttons, the advanced lorebook activation fields (secondary keys, probability, recursion, sticky and cooldown), and Data Bank file and gallery image import. STscript doesn't run here because Orbweaver has its own macro language: 68 built-in macros including if/else, chat variables and global variables, plus macros you write yourself with arguments, typed inputs and seeded random picks. Forking is there too: fork any chat from any message. The full list, with what works differently, is under "What isn't supported" on the Coming from SillyTavern page. → [[Coming from SillyTavern|Coming-from-SillyTavern]]
+Text-completion presets (by design: there's no text-completion mode), user-authored Quick Reply buttons, the advanced lorebook activation fields (secondary keys, probability, recursion, sticky and cooldown), and Data Bank file and gallery image import. STscript doesn't run here because Orbweaver has its own macro language: built-in macros including if/else, chat variables and global variables, plus macros you write yourself with arguments, typed inputs and seeded random picks. Forking is there too: fork any chat from any message. The full list, with what works differently, is under "What isn't supported" on the Coming from SillyTavern page. → [[Coming from SillyTavern|Coming-from-SillyTavern]]
 
 ### Will my SillyTavern extensions work?
 
@@ -118,7 +118,7 @@ No. Orbweaver has its own plugins, and SillyTavern extensions don't run in it. T
 
 ### Is this vibe-coded slop?
 
-One dude built it, with tools. The authors of the code are AI agents that forget everything when their context compacts, so the structure has to be the memory. In practice that's about 3,000 test files (unit, integration, component and end-to-end, in a real headless browser), 353 custom checks of the repo's own structure, types and imports on top of a strict shared TypeScript config, dependency-cruiser import rules, dead-code and copy-paste detection, and custom screenshot and headless-browser tooling for the UI. The UI is our own kit on Base UI's headless parts: Base UI supplies the behavior, and the components, tokens and skins are ours. I'm the guy who grows the tree to mill the wood for his own chair, and I find that calming. "Alpha" here means rough edges, plus a few SillyTavern features that aren't in yet. The rough edges are on [[Known issues|Known-Issues]] and the missing features are under "What isn't supported" on [[Coming from SillyTavern|Coming-from-SillyTavern]]. The full tour of the rigor is on [[Under the hood|Under-the-Hood]].
+One dude built it, with tools. The authors of the code are AI agents that forget everything when their context compacts, so the structure has to be the memory. In practice that's thousands of tests (unit, integration, component and end-to-end, in a real headless browser), a strict shared TypeScript config, dependency-cruiser import rules, dead-code detection, a CI that has to pass before anything merges, and custom screenshot and headless-browser tooling for the UI. The UI is our own kit on Base UI's headless parts: Base UI supplies the behavior, and the components, tokens and skins are ours. I'm the guy who grows the tree to mill the wood for his own chair, and I find that calming. "Alpha" here means rough edges, plus a few SillyTavern features that aren't in yet. The rough edges are on [[Known issues|Known-Issues]] and the missing features are under "What isn't supported" on [[Coming from SillyTavern|Coming-from-SillyTavern]]. The full tour of the rigor is on [[Under the hood|Under-the-Hood]].
 
 ## When something's wrong
 

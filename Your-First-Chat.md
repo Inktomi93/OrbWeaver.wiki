@@ -9,7 +9,7 @@ The first time you open Orbweaver with a new account, a box asks **Who are you i
 
 Press **Create persona** and you're in. This is your first persona. You can rename it, add more and switch between them later. → [[Characters and personas|Characters-and-Personas]]
 
-Friends who join through an invite link name their persona while they sign up, so they never see this box.
+Friends who join through an invite link meet this box too, if they have no persona yet, before the join dialog opens. The seat they take is created with the persona they named.
 
 ## Start a chat with a character
 
@@ -166,7 +166,7 @@ When an import brings in chats while memory is on, the import's report offers **
 
 You can also run the **Memory backfill** job yourself under **Jobs** (the Memory section has a **Go to Jobs** button). Like every job that calls a model, it shows about how many calls it will make and asks before it starts. It reads through the chats you host, writes their summaries and rolls them up, and reports what it built and how many chats it had to skip because of an error. You can leave and come back, and it can be re-run safely, because anything already built is left alone. It won't start while memory is off, so turn memory on first.
 
-The Corpus's **Run the understanding pass** button also runs the backfill as one of its steps, when memory is on. It asks first with its call count, and it stays greyed out, with an **Open Model roles** button beside it, until you have a Utility model. Bringing old chats over in the first place is on [[Coming from SillyTavern|Coming-from-SillyTavern]].
+The Corpus's **Sort my characters** button also runs the backfill as one of its steps, when memory is on. It asks first with its call count, and it stays greyed out, with an **Open Model roles** button beside it, until you have a Utility model. Bringing old chats over in the first place is on [[Coming from SillyTavern|Coming-from-SillyTavern]].
 
 ## Good to know
 

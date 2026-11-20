@@ -4,14 +4,14 @@ Orbweaver can draw pictures into your chat, let you rework them, and keep a gall
 
 Open **Settings**, then **Connections**, then **Model roles**, and point **Image generation** at a connection whose model can output images. It's optional. With nothing set, generating a picture fails with a "Couldn't generate the image." message. → [[Connect a model|Connect-a-Model]]
 
-Pictures are made on the image model of whoever asks for them. In a shared room that's the person who pressed Generate, even when it isn't the host.
+In your own chats, pictures are made on your image model. In a shared room the host pays: the picture is made on the host's image model and charged to the host, even when a friend pressed Generate. When you ask for more than one picture, the window's options say which applies: "The room's host pays" or "You pay".
 
 ## Make a picture
 
 There are three ways in, all from a chat:
 
 - Type `/imagine`. A **Generate an image** window opens.
-- Open the **Message tools** menu, and under **Media** choose **Imagine — modes & preview...**. It's the same window, started with whatever you'd typed.
+- Open the **Message tools** menu, and under **Media** choose **Imagine: modes & preview…**. It's the same window, started with whatever you'd typed.
 - Under **Media**, choose **Generate image from text**. Your typed text goes out as the prompt, exactly as written, and the picture starts right away with no preview.
 
 The window has five modes:

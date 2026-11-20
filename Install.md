@@ -14,18 +14,18 @@ Orbweaver runs on your own computer and you open it in your browser. There are t
 Orbweaver has a small search model built in. It's what lets you find characters and old scenes by meaning instead of by exact words, and it feeds long-chat memory. The first time you start, Orbweaver downloads it in the background just after the app is up:
 
 - About **1 GB** in total: the search model is about 874 MB, and the default **Ettin reranker 32M** downloads about 37 MB including its tokenizer and configuration.
-- The search model uses about **2 GB of RAM** once loaded. The reranker adds about 150 MB while idle and can use roughly another 0.6 GB while scoring at its 2,048-token window. Both run on the CPU, so they don't touch your graphics card.
+- Both models sit in memory once loaded, and the reranker needs more while it scores a long turn, at its 2,048-token window. Both run on the CPU, so they don't touch your graphics card.
 - It doesn't hold up the start. You can open the app and look around while it downloads. If you search before it finishes, the search waits for the download.
 - It lands in the `cache` folder inside your data folder (see [Where your data lives](#where-your-data-lives)), and it only downloads once.
 - If you already point search at a model server of your own, nothing is downloaded for it.
 
-Built-in reranking adds time, not API charges. On the measured four-core x64 setup, typical turns took about 0.4–2.6 seconds; eight long memory passages took about 6 seconds. These are examples, not a latency guarantee. Under **Model roles**, a built-in **Ettin reranker 17M** is the lighter option; **MiniLM reranker** is faster but reads only 512 tokens per pair. The default Ettin reads up to 2,048.
+Built-in reranking adds time, not API charges. Under **Model roles**, a built-in **Ettin reranker 17M** is the lighter option; **MiniLM reranker** is faster but reads only 512 tokens per pair. The default Ettin reads up to 2,048.
 
 On a metered or offline connection, set `LOCAL_LIGHT_PREFETCH=off` in your settings file. Nothing downloads until a feature first asks for it, and that first request pays the whole wait. For Docker the settings file is `docker/orbweaver.local.env`, which you create by copying `docker/orbweaver.local.env.example`. For a source install it's `.env` in the Orbweaver folder, which the first `pnpm start` creates (see [First start questions](#first-start-questions)).
 
 ## The quick way
 
-One command installs Git and pnpm if they're missing, downloads the stable release, asks whether you want Docker or from source, and starts it.
+One command downloads the stable release and starts it. On Windows it installs Git and pnpm with winget if they're missing. On Linux and macOS you need Git first (the script stops and says so if it's missing) and it offers to install pnpm. It asks whether you want Docker or from source only when Docker is installed; otherwise it goes straight to source.
 
 On Linux and macOS:
 
@@ -34,6 +34,8 @@ curl -fsSL https://raw.githubusercontent.com/Inktomi93/OrbWeaver/release/install
 ```
 
 On Windows, download [`install.cmd`](https://raw.githubusercontent.com/Inktomi93/OrbWeaver/release/install.cmd) and double-click it. It installs Git and pnpm with winget when they're missing, and puts Orbweaver in an `OrbWeaver` folder in your user folder.
+
+Three environment variables steer the installer. `ORB_DIR` is the folder to install into. `ORB_MODE=source` or `ORB_MODE=docker` answers the Docker-or-source question for you. `ORB_START=0` installs and stops before starting it (on Linux and macOS with from source, pnpm must already be installed, because the offer to install it needs a terminal). Put them in front of `bash`, as in `curl -fsSL <url> | ORB_MODE=docker bash`. `install.cmd` reads the same three from the environment, with `ORB_DIR` defaulting to the `OrbWeaver` folder in your user folder.
 
 Afterwards, the Orbweaver folder has three scripts for every day:
 
@@ -60,7 +62,7 @@ Open <http://localhost:8788>. There is no login: the app only listens on this ma
 - **This path builds from your checkout.** The build overlay selects the Dockerfile and a local image, so the first run takes a few minutes. Keep the same overlay when updating or recreating the container; the base Compose file alone selects the release image instead.
 - **Settings that aren't in the app** go in `docker/orbweaver.local.env`. Copy `docker/orbweaver.local.env.example` to that name to create it. Everything in there is optional.
 - **A model server on the same machine** (Ollama, KoboldCpp, LM Studio and the like) is not at `localhost` from inside the container. It's at `host.docker.internal`, and the owner has to admit that name as a private address. [[Connect a model|Connect-a-Model]] walks through it.
-- **Letting other people in** takes three lines in `docker/orbweaver.local.env` and a `docker compose -f docker-compose.yaml -f docker/compose.build.yaml up -d`. The questions that a source install asks (below) don't apply to a container. **Who can sign in**, under Settings, Admin, Multi-user, shows your current sign-in mode and the exact lines to change it. See [[Share with friends|Share-with-Friends]].
+- **Letting other people in** takes three lines in `docker/orbweaver.local.env` (the sign-in mode) and a `docker compose -f docker-compose.yaml -f docker/compose.build.yaml up -d`. Seating friends in rooms also needs two switches under Settings, Admin, Multi-user, **Allow multiple humans (local mode)** and **Discreet login**, and the owner password set on the setup screen that the mode switch opens; the Share card there offers to turn both switches on. The questions that a source install asks (below) don't apply to a container. **Who can sign in**, under Settings, Admin, Multi-user, shows your current sign-in mode and the exact lines to change it. See [[Share with friends|Share-with-Friends]].
 
 ## Option 2: From source
 
@@ -117,7 +119,7 @@ The questions only appear when someone is at the keyboard. Started from a servic
 - After `pnpm install`, you can **double-click `start.cmd`** in the Orbweaver folder instead of typing `pnpm start`. It opens its own console window, asks the first start questions there, and keeps the window open if the start fails so you can read why.
 - In a terminal, use **PowerShell or Windows Terminal**. Git Bash's own terminal doesn't look like a keyboard to the app, so it skips the questions and starts on the defaults.
 - Under WSL2, other devices can't reach the app until you turn on mirrored networking in WSL (Windows 11) or forward the port from Windows. You only need this if you want to open Orbweaver from your phone or another computer.
-- Plugins run in a separate sandbox process. Its containment and supervision are proven by the install CI on Linux, macOS and Windows.
+- Plugins run in a separate sandbox process. Its start, heartbeat and stop are tested on Linux in the main CI, and on macOS and Windows in the contributor workflow. Those runs use hosted machines, so the macOS and Windows boots are not yet verified on real hardware.
 
 ## Where your data lives
 
