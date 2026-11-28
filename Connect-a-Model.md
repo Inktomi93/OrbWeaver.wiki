@@ -109,7 +109,7 @@ Under **Advanced**, **Endpoint quirks** has a **template thinking switch** fact 
 If Orbweaver runs in Docker, `127.0.0.1` and `localhost` mean the container, not your computer, and nothing is listening there. Use `host.docker.internal` instead, like `http://host.docker.internal:11434`. A server on another machine uses that machine's address. Either way, the owner then has to admit the address, as described next. The address a "just me" install admits ahead of time is `127.0.0.1`, which in Docker is the container.
 
 - On Linux, a server that listens only on the loopback address, which is Ollama's default, refuses connections that come from the container. Make it listen on all interfaces. For Ollama that is `OLLAMA_HOST=0.0.0.0`.
-- Docker Engine on Linux and Podman can skip all of this with the host-network overlay: `docker compose -f docker-compose.yaml -f docker/compose.build.yaml -f docker/compose.host-network.yaml up -d --build`. The container then shares your computer's network, so `http://127.0.0.1:11434` works as written and is already admitted.
+- Docker Engine on Linux and Podman can skip all of this with the host-network overlay: `docker compose -f docker-compose.yaml -f docker/compose.host-network.yaml up -d`. The container then shares your computer's network, so `http://127.0.0.1:11434` works as written and is already admitted.
 
 ### "A private address this deployment does not admit"
 

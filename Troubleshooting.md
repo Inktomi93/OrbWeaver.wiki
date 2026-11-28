@@ -11,14 +11,14 @@ winget install -e --id pnpm.pnpm
 **The start fails because the port is already in use.** Something else is using port 8788. It may be an earlier Orbweaver you forgot about: a terminal still running it, or the Docker container, which starts itself again after a reboot until you stop it.
 
 - **From source:** run `pnpm start --port 9000` to use another port for one run. To keep a different port, run `pnpm start --setup` and answer the port question.
-- **Docker:** put `ORB_PORT=9000` in `.env` next to `docker-compose.yaml`, then run `docker compose -f docker-compose.yaml -f docker/compose.build.yaml up -d`.
+- **Docker:** put `ORB_PORT=9000` in `.env` next to `docker-compose.yaml`, then run `docker compose up -d` (with the build overlay if you built the image yourself).
 
 Open the new port in your browser. On Windows, `start.cmd` keeps its window open when the start fails, so you can read why.
 
-**The first start feels stuck, or the download is slow.** On the first start Orbweaver downloads its built-in search model, about 1 GB, in the background. The app opens straight away and works while it downloads, but search waits for it. It only downloads once.
+**The first search says it's downloading, or the download is slow.** Your first search downloads Orbweaver's built-in search model, about 1 GB, and says **Downloading the search model** until it's in. The search then runs by itself, and the rest of the app works meanwhile. It only downloads once.
 
-- On a slow or metered connection, set `LOCAL_LIGHT_PREFETCH=off` in your settings file. Nothing downloads until a feature first needs it, so the wait moves to that moment instead of going away. The settings file is `.env` for a source install, and `docker/orbweaver.local.env` for Docker.
-- If the download fails, for example because you went offline, Orbweaver logs a warning, keeps running, and tries again the next time something needs the model.
+- To download it right after the start instead, set `LOCAL_LIGHT_PREFETCH=on` in your settings file. The settings file is `.env` for a source install, and `docker/orbweaver.local.env` for Docker.
+- If the download fails, for example because you went offline, Orbweaver logs a warning and keeps running. The next search shows the error, and the one after tries the download again.
 - If you already point search at a model server of your own, nothing is downloaded for it.
 
 ## Reaching Orbweaver from another device
@@ -71,7 +71,7 @@ Also:
 
 Corpus fills in from background work, in this order.
 
-1. **The built-in search model has to finish downloading.** See the first-start fix above. Until it does, nothing can be indexed.
+1. **The built-in search model has to finish downloading.** It downloads the first time something needs it, such as your first search or indexing an import. See the download fix above. Until it's in, nothing can be indexed.
 2. **Your library has to be indexed.** Open **Jobs** and look for **Index (embeddings)**. If nothing is running, use **Run a job...** to start it. **Background corpus indexing** under **Admin**, **Operations** keeps the index current once it's built, and it's on unless someone turned it off. Indexing and search run on the built-in model on your computer. If you moved **Text embedding** to your own server under **Model roles**, that connection has to be reachable, and changing it re-indexes everything.
 3. **Dossiers, archetypes and the genre colors need the understanding pass.** Press **Sort my characters** on **Explore** in Corpus. It runs on your Utility model, so the button stays greyed out, with an **Open Model roles** button beside it, until one runs. It shows how many model calls it will make and asks before it starts. The map itself only needs at least three of your characters indexed.
 4. **Scenes and Memories search come from memory.** They only find chats with memory built, so they need Memory on, and **Memory backfill** (or the offer when you turn Memory on) to include older chats. They cover chats you host.

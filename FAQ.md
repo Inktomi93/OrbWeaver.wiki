@@ -22,7 +22,7 @@ Make your own, import a character card (PNG or JSON), or bring over your whole S
 
 ### Which models can I use?
 
-Hosted: Google Gemini, OpenRouter, Anthropic and OpenAI, each with an API key. On your own machine or network: Ollama, LM Studio and vLLM, which have their own entries, or anything else that serves an OpenAI-style chat endpoint, such as KoboldCpp, TabbyAPI or llama.cpp's server, through **Custom OpenAI-compatible**. A server needs only a URL, and a key only if it asks for one. You can keep several connections and choose which one does which job. → [[Connect a model|Connect-a-Model]]
+Hosted: Google Gemini, OpenRouter, Anthropic, OpenAI, NanoGPT, LiteRouter and DeepSeek, each with an API key. On your own machine or network: vLLM, LM Studio, Ollama, llama.cpp's server and KoboldCpp, which have their own entries, or anything else that serves an OpenAI-style chat endpoint, such as TabbyAPI, through **Custom OpenAI-compatible**. A server needs only a URL, and a key only if it asks for one. You can keep several connections and choose which one does which job. → [[Connect a model|Connect-a-Model]]
 
 You can also chat on a Claude subscription, at your own risk: it may bill as extra usage, and Anthropic limits third-party use of subscription logins. The Connect page explains before you try it.
 
@@ -86,7 +86,7 @@ Friends have to sign in with an account, one you create for them or one they mak
 
 ### Is it safe to run?
 
-Your characters, chats and saved keys live on your machine. Messages go only to the models you connect. It has no telemetry. It downloads the built-in search models automatically and refreshes OpenRouter's public model list about once a day, even without an OpenRouter connection. That catalog request carries no key or content. The sharing relay downloads the first time you share; update checks run only when you press the button. Plugins can reach only the sites you approve. If you'd like another layer, run it in Docker.
+Your characters, chats and saved keys live on your machine. Messages go only to the models you connect. It has no telemetry. It downloads the built-in search models the first time a search or index needs them, and refreshes OpenRouter's public model list about once a day, even without an OpenRouter connection. That catalog request carries no key or content. The sharing relay downloads the first time you share; update checks run only when you press the button. Plugins can reach only the sites you approve. If you'd like another layer, run it in Docker.
 
 Plugins run in a sandbox, show you what they want to access before they run, and can only do what you approve. The example plugins arrive switched off. HTML cards the story sends, like a letter or a notice, show in a locked-down frame. Cards you can click through are on by default, and their scripts run inside that frame. A card's script can still tell its author you looked at it, so don't type anything private into one. An admin can switch them off for everyone with **Let interactive cards run their own scripts**, and you can turn one character down in its **Trust** tab. → [[Privacy and security|Privacy-and-Security]], [[Plugins]]
 

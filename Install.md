@@ -7,25 +7,25 @@ Orbweaver runs on your own computer and you open it in your browser. There are t
 - **A computer to run it on.** Linux, macOS and Windows all work. Orbweaver doesn't run the language model itself, so you don't need a graphics card. You point it at a model you pay for, or at a model server you already run (see [[Connect a model|Connect-a-Model]]).
 - **Git**, to download the code.
 - **Docker** (with the Compose plugin) or Podman for the Docker path, **or pnpm** for the from-source path. You don't install Node yourself: pnpm fetches the right version on its own.
-- **An internet connection** for the first start. It downloads the app's dependencies, and then a search model in the background (below).
+- **An internet connection** for the install, and for your first search, which downloads a search model (below).
 
 ### The first-run download
 
-Orbweaver has a small search model built in. It's what lets you find characters and old scenes by meaning instead of by exact words, and it feeds long-chat memory. The first time you start, Orbweaver downloads it in the background just after the app is up:
+Orbweaver has a small search model built in. It's what lets you find characters and old scenes by meaning instead of by exact words, and it feeds long-chat memory. Nothing downloads when you first start. The model downloads the first time something needs it, which is usually your first search:
 
 - About **1 GB** in total: the search model is about 874 MB, and the default **Ettin reranker 32M** downloads about 37 MB including its tokenizer and configuration.
 - Both models sit in memory once loaded, and the reranker needs more while it scores a long turn, at its 2,048-token window. Both run on the CPU, so they don't touch your graphics card.
-- It doesn't hold up the start. You can open the app and look around while it downloads. If you search before it finishes, the search waits for the download.
+- That first search says **Downloading the search model** and runs by itself once the download is done. The rest of the app works meanwhile. Indexing a library you just imported waits for the same download.
 - It lands in the `cache` folder inside your data folder (see [Where your data lives](#where-your-data-lives)), and it only downloads once.
 - If you already point search at a model server of your own, nothing is downloaded for it.
 
 Built-in reranking adds time, not API charges. Under **Model roles**, a built-in **Ettin reranker 17M** is the lighter option; **MiniLM reranker** is faster but reads only 512 tokens per pair. The default Ettin reads up to 2,048.
 
-On a metered or offline connection, set `LOCAL_LIGHT_PREFETCH=off` in your settings file. Nothing downloads until a feature first asks for it, and that first request pays the whole wait. For Docker the settings file is `docker/orbweaver.local.env`, which you create by copying `docker/orbweaver.local.env.example`. For a source install it's `.env` in the Orbweaver folder, which the first `pnpm start` creates (see [First start questions](#first-start-questions)).
+To download the models right after the start instead, before anything asks for them, set `LOCAL_LIGHT_PREFETCH=on` in your settings file. For Docker the settings file is `docker/orbweaver.local.env`, which you create by copying `docker/orbweaver.local.env.example`. For a source install it's `.env` in the Orbweaver folder, which the first `pnpm start` creates (see [First start questions](#first-start-questions)).
 
 ## The quick way
 
-One command downloads the stable release and starts it. On Windows it installs Git and pnpm with winget if they're missing. On Linux and macOS you need Git first (the script stops and says so if it's missing) and it offers to install pnpm. It asks whether you want Docker or from source only when Docker is installed; otherwise it goes straight to source.
+One command downloads the stable release and starts it. When Docker with Compose is installed, it runs the published image, as in [Option 1](#option-1-docker). Otherwise it installs from source: on Windows it installs Git and pnpm with winget if they're missing, and on Linux and macOS you need Git first (the script stops and says so if it's missing) and it offers to install pnpm. A source install downloads the release's prebuilt front end and only the packages the app needs to run. To install from source even with Docker present, add `--source`.
 
 On Linux and macOS:
 
@@ -33,9 +33,11 @@ On Linux and macOS:
 curl -fsSL https://raw.githubusercontent.com/Inktomi93/OrbWeaver/release/install.sh | bash
 ```
 
-On Windows, download [`install.cmd`](https://raw.githubusercontent.com/Inktomi93/OrbWeaver/release/install.cmd) and double-click it. It installs Git and pnpm with winget when they're missing, and puts Orbweaver in an `OrbWeaver` folder in your user folder.
+From source instead: `curl -fsSL https://raw.githubusercontent.com/Inktomi93/OrbWeaver/release/install.sh | bash -s -- --source`.
 
-Three environment variables steer the installer. `ORB_DIR` is the folder to install into. `ORB_MODE=source` or `ORB_MODE=docker` answers the Docker-or-source question for you. `ORB_START=0` installs and stops before starting it (on Linux and macOS with from source, pnpm must already be installed, because the offer to install it needs a terminal). Put them in front of `bash`, as in `curl -fsSL <url> | ORB_MODE=docker bash`. `install.cmd` reads the same three from the environment, with `ORB_DIR` defaulting to the `OrbWeaver` folder in your user folder.
+On Windows, download [`install.cmd`](https://raw.githubusercontent.com/Inktomi93/OrbWeaver/release/install.cmd) and double-click it. It puts Orbweaver in an `OrbWeaver` folder in your user folder. To install from source with Docker present, run `install.cmd --source` in a terminal.
+
+Three environment variables steer the installer. `ORB_DIR` is the folder to install into. `ORB_MODE=source` or `ORB_MODE=docker` picks the path, the same as `--source` for source. `ORB_START=0` installs and stops before starting it (on Linux and macOS with from source, pnpm must already be installed, because the offer to install it needs a terminal). Put them in front of `bash`, as in `curl -fsSL <url> | ORB_MODE=docker bash`. `install.cmd` reads the same three from the environment, with `ORB_DIR` defaulting to the `OrbWeaver` folder in your user folder.
 
 Afterwards, the Orbweaver folder has three scripts for every day:
 
@@ -52,17 +54,18 @@ The two options below are the same steps by hand.
 This works the same on Linux, macOS and Windows.
 
 ```bash
-git clone https://github.com/Inktomi93/orbweaver
+git clone --depth 1 --branch release https://github.com/Inktomi93/orbweaver
 cd orbweaver
-docker compose -f docker-compose.yaml -f docker/compose.build.yaml up -d --build
+docker compose up -d
 ```
 
 Open <http://localhost:8788>. There is no login: the app only listens on this machine, and you are the owner.
 
-- **This path builds from your checkout.** The build overlay selects the Dockerfile and a local image, so the first run takes a few minutes. Keep the same overlay when updating or recreating the container; the base Compose file alone selects the release image instead.
+- **This runs the published image** of the latest stable release, so there's nothing to build. The clone holds the Compose file and the settings files.
+- **To build the image from your checkout instead**, for instance to run `main` or your own changes, add the build overlay: `docker compose -f docker-compose.yaml -f docker/compose.build.yaml up -d --build`. The first build takes a few minutes. Keep the overlay whenever you recreate the container; `update.sh` notices a built image and rebuilds it.
 - **Settings that aren't in the app** go in `docker/orbweaver.local.env`. Copy `docker/orbweaver.local.env.example` to that name to create it. Everything in there is optional.
 - **A model server on the same machine** (Ollama, KoboldCpp, LM Studio and the like) is not at `localhost` from inside the container. It's at `host.docker.internal`, and the owner has to admit that name as a private address. [[Connect a model|Connect-a-Model]] walks through it.
-- **Letting other people in** takes three lines in `docker/orbweaver.local.env` (the sign-in mode) and a `docker compose -f docker-compose.yaml -f docker/compose.build.yaml up -d`. Seating friends in rooms also needs two switches under Settings, Admin, Multi-user, **Allow multiple humans (local mode)** and **Discreet login**, and the owner password set on the setup screen that the mode switch opens; the Share card there offers to turn both switches on. The questions that a source install asks (below) don't apply to a container. **Who can sign in**, under Settings, Admin, Multi-user, shows your current sign-in mode and the exact lines to change it. See [[Share with friends|Share-with-Friends]].
+- **Letting other people in** takes three lines in `docker/orbweaver.local.env` (the sign-in mode) and a `docker compose up -d`. Seating friends in rooms also needs two switches under Settings, Admin, Multi-user, **Allow multiple humans (local mode)** and **Discreet login**, and the owner password set on the setup screen that the mode switch opens; the Share card there offers to turn both switches on. The questions that a source install asks (below) don't apply to a container. **Who can sign in**, under Settings, Admin, Multi-user, shows your current sign-in mode and the exact lines to change it. See [[Share with friends|Share-with-Friends]].
 
 ## Option 2: From source
 
@@ -139,15 +142,17 @@ Orbweaver updates by pulling the latest code and starting again. Your data stays
 **The easy way:** run `./update.sh` in the Orbweaver folder, or double-click `update.cmd` on Windows. It works for both kinds of install.
 
 - **From source**, if Orbweaver is running, it asks you to stop it in its own window (Ctrl-C, or close the window) and waits. Orbweaver finishes what it's doing and closes its database before it stops, so nothing is cut off mid-write. Then it downloads the update, installs it and starts Orbweaver again. `./update.sh --no-start` updates without starting.
-- **In Docker**, it pulls the new image (or rebuilds yours, if you built it from the checkout) and restarts the container. Docker gives the app 30 seconds to finish before it stops it.
+- **In Docker**, it pulls the new image (or rebuilds yours, if you built it with the build overlay) and restarts the container. Docker gives the app 30 seconds to finish before it stops it.
 - It refuses to touch a checkout where you've changed files, and says which ones, so an update never overwrites your edits.
 
 **By hand, Docker:**
 
 ```bash
-git pull
-docker compose -f docker-compose.yaml -f docker/compose.build.yaml up -d --build
+docker compose pull
+docker compose up -d
 ```
+
+With the build overlay, run `git pull` and then `docker compose -f docker-compose.yaml -f docker/compose.build.yaml up -d --build` instead.
 
 **By hand, from source:** stop the app, then:
 
@@ -182,7 +187,7 @@ Then say hello: [[Your first chat|Your-First-Chat]]. If you're bringing a librar
 
 ## If the install goes wrong
 
-- **Docker tries to pull an image instead of building locally.** Run `docker compose -f docker-compose.yaml -f docker/compose.build.yaml up -d --build`. The image is built from your copy of the code and is never downloaded.
+- **Docker can't pull the image.** `docker compose up -d` downloads the published image, so it needs to reach the GitHub container registry, `ghcr.io`. If your network blocks that registry, build the image from your copy of the code instead: `docker compose -f docker-compose.yaml -f docker/compose.build.yaml up -d --build`.
 - **Another device can't open the app.** That's expected on a "just me" install. See [[Share with friends|Share-with-Friends]].
 - **The start stops with a message naming a setting.** Read the message. Every setting is checked at start, and the message names the one that is wrong and what it needs.
 - **Anything else:** [[Troubleshooting]].

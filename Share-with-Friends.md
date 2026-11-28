@@ -54,7 +54,7 @@ AUTH_FALLBACK=deny
 AUTH_FALLBACK_TRUSTED_PEERS=
 ```
 
-Then run `docker compose -f docker-compose.yaml -f docker/compose.build.yaml up -d`, which recreates the container with them. A plain restart keeps the old settings. If you start Orbweaver with the host-network overlay, `docker/compose.host-network.yaml`, its `environment:` lines set "just me" and win over that file: remove those lines there, or start without the overlay.
+Then run `docker compose up -d` (with the build overlay, `-f docker-compose.yaml -f docker/compose.build.yaml`, if you built the image yourself), which recreates the container with them. A plain restart keeps the old settings. If you start Orbweaver with the host-network overlay, `docker/compose.host-network.yaml`, its `environment:` lines set "just me" and win over that file: remove those lines there, or start without the overlay.
 
 The first start in this mode makes a password for the owner and saves it to a file, not to the log. Read it with:
 
