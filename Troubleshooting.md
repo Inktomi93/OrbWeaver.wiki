@@ -15,7 +15,7 @@ winget install -e --id pnpm.pnpm
 
 Open the new port in your browser. On Windows, `start.cmd` keeps its window open when the start fails, so you can read why.
 
-**The first search says it's downloading, or the download is slow.** Your first search downloads Orbweaver's built-in search model, about 1 GB, and says **Downloading the search model** until it's in. The search then runs by itself, and the rest of the app works meanwhile. It only downloads once.
+**Search or memory says it's downloading, or the download is slow.** Orbweaver's built-in search model downloads on first use (search, memory, indexing), about 1 GB, and a search says **Downloading the search model** until it's in. The search then runs by itself, and the rest of the app works meanwhile. It only downloads once.
 
 - To download it right after the start instead, set `LOCAL_LIGHT_PREFETCH=on` in your settings file. The settings file is `.env` for a source install, and `docker/orbweaver.local.env` for Docker.
 - If the download fails, for example because you went offline, Orbweaver logs a warning and keeps running. The next search shows the error, and the one after tries the download again.
@@ -71,7 +71,7 @@ Also:
 
 Corpus fills in from background work, in this order.
 
-1. **The built-in search model has to finish downloading.** It downloads the first time something needs it, such as your first search or indexing an import. See the download fix above. Until it's in, nothing can be indexed.
+1. **The built-in search model has to finish downloading.** It downloads on first use (search, memory, indexing). See the download fix above. Until it's in, nothing can be indexed.
 2. **Your library has to be indexed.** Open **Jobs** and look for **Index (embeddings)**. If nothing is running, use **Run a job...** to start it. **Background corpus indexing** under **Admin**, **Operations** keeps the index current once it's built, and it's on unless someone turned it off. Indexing and search run on the built-in model on your computer. If you moved **Text embedding** to your own server under **Model roles**, that connection has to be reachable, and changing it re-indexes everything.
 3. **Dossiers, archetypes and the genre colors need the understanding pass.** Press **Sort my characters** on **Explore** in Corpus. It runs on your Utility model, so the button stays greyed out, with an **Open Model roles** button beside it, until one runs. It shows how many model calls it will make and asks before it starts. The map itself only needs at least three of your characters indexed.
 4. **Scenes and Memories search come from memory.** They only find chats with memory built, so they need Memory on, and **Memory backfill** (or the offer when you turn Memory on) to include older chats. They cover chats you host.

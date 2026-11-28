@@ -54,7 +54,7 @@ The zip carries no credentials, but it does hold your chats and personas, so tre
 
 ## Restore
 
-**From a data folder copy.** Stop Orbweaver, put the copied folders back in the data folder (`secrets/` included), and start it. If you are replacing a library that is already there, empty `db/` first so no old `-wal` or `-shm` file is left beside the restored database. A data folder from an older install is rearranged into the current layout on the first start, and the log says what moved. Any built-in models in `cache/` download again the first time they're needed.
+**From a data folder copy.** Stop Orbweaver, put the copied folders back in the data folder (`secrets/` included), and start it. If you are replacing a library that is already there, empty `db/` first so no old `-wal` or `-shm` file is left beside the restored database. A data folder from an older install is rearranged into the current layout on the first start, and the log says what moved. Any built-in models in `cache/` download again on first use (search, memory, indexing).
 
 For a Docker volume, stop the container and unpack the archive into an empty volume:
 

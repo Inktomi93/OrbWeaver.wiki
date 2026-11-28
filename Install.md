@@ -7,15 +7,15 @@ Orbweaver runs on your own computer and you open it in your browser. There are t
 - **A computer to run it on.** Linux, macOS and Windows all work. Orbweaver doesn't run the language model itself, so you don't need a graphics card. You point it at a model you pay for, or at a model server you already run (see [[Connect a model|Connect-a-Model]]).
 - **Git**, to download the code.
 - **Docker** (with the Compose plugin) or Podman for the Docker path, **or pnpm** for the from-source path. You don't install Node yourself: pnpm fetches the right version on its own.
-- **An internet connection** for the install, and for your first search, which downloads a search model (below).
+- **An internet connection** for the install, and the first time you search, turn memory on or index, which downloads a search model (below).
 
 ### The first-run download
 
-Orbweaver has a small search model built in. It's what lets you find characters and old scenes by meaning instead of by exact words, and it feeds long-chat memory. Nothing downloads when you first start. The model downloads the first time something needs it, which is usually your first search:
+Orbweaver has a small search model built in. It's what lets you find characters and old scenes by meaning instead of by exact words, and it feeds long-chat memory. Nothing downloads when you first start. The model downloads on first use (search, memory, indexing):
 
 - About **1 GB** in total: the search model is about 874 MB, and the default **Ettin reranker 32M** downloads about 37 MB including its tokenizer and configuration.
 - Both models sit in memory once loaded, and the reranker needs more while it scores a long turn, at its 2,048-token window. Both run on the CPU, so they don't touch your graphics card.
-- That first search says **Downloading the search model** and runs by itself once the download is done. The rest of the app works meanwhile. Indexing a library you just imported waits for the same download.
+- A search during the download says **Downloading the search model** and runs by itself once the download is done. The rest of the app works meanwhile. Turning memory on starts the download right away, a chat's memory shows it's downloading while it waits, and indexing a library you just imported waits for the same download.
 - It lands in the `cache` folder inside your data folder (see [Where your data lives](#where-your-data-lives)), and it only downloads once.
 - If you already point search at a model server of your own, nothing is downloaded for it.
 
