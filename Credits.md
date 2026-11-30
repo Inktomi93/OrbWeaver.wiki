@@ -29,6 +29,16 @@ Plugin authors start from one of two template repositories: [OrbWeaver-plugin-te
 
 The repository has no separate NOTICE or attribution file. The code is under the GNU Affero General Public License in `LICENSE`, and the acknowledgements are on this page.
 
+## The familiar's art
+
+The pets use the [Cozy Pixel Animals](https://riclmbr.itch.io/cozy-pixel-animals-200-animated-cute-animal-sprites) pack, and the pixel frames, patterns, emotes, loaders and display font use the [Cozy Pixel UI](https://riclmbr.itch.io/cozy-pixel-ui-4261-sprites-12-themes-9-slice-panels-buttons-hud-icons-portraits) kit, both by Riclmbr and both released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Credit is appreciated, so here it is.
+
+The cocoon was generated with Google's Gemini for this project. Its animation frames are scripted from that output, and its colours are locked to the Cozy Pixel palette. It is not part of the Cozy Pixel kit.
+
+The placeholder pet is original vector art drawn for this project with Claude.
+
+Drawing your own familiar is a TypeScript port of the method in OpenAI's [hatch-pet skill](https://github.com/openai/skills/tree/main/skills/.curated/hatch-pet), licensed under the Apache License 2.0. Every picture it makes is drawn by your own image model on your own connection and belongs to you.
+
 ## Thank you
 
 To everyone who writes cards, presets, lorebooks and extensions and shares them for free: this hobby runs on you.
