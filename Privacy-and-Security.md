@@ -81,6 +81,10 @@ Single sign-on and the login proxy need settings that the setup questions don't 
 
 **Locked out of a single sign-on or proxy install.** In production, setting `AUTH_FALLBACK=owner` under one of those modes is refused at start: behind a proxy on the same machine every request arrives from loopback, so everyone would be the owner. For an on-machine recovery session you can acknowledge the risk with `AUTH_BREAK_GLASS=true` together with `AUTH_FALLBACK=owner`. Orbweaver logs a loud security warning while it's on. Remove both when you're done. The setting accepts only `true` or `false`.
 
+**Forgot the owner password on a password sign-in install.** The same on-machine door works here. In production, `AUTH_FALLBACK=owner` is refused under password sign-in just as it is under single sign-on, so start Orbweaver with both `AUTH_FALLBACK=owner` and `AUTH_BREAK_GLASS=true`. Then open Orbweaver in a browser on the computer it runs on. You are the owner without signing in, and the same security warning is logged. Open the admin settings, then **Users**, open the menu on your own row and choose **Reset password…**. Pick a new password and save it. That signs out every session on the account. Then remove both settings and restart, so the door closes again.
+
+This only works when your browser reaches Orbweaver directly on that computer. In the Docker container your browser arrives from Docker's network, not from the machine itself, so the door doesn't open there. If you never changed the password Docker generated, it is still in `/app/data/secrets/initial_password`. Once you've changed it in Settings, that file is out of date.
+
 The sign-in page also has a resident spider weaving a web behind the card. The silk rings where your cursor or thumb crosses it, and the spider comes over to look. It's decoration only, and it stays still if your system asks for reduced motion.
 
 ## What "just me" protects

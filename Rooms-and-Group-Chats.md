@@ -10,7 +10,7 @@ A room is just a chat. Put several characters in it and you have a group chat. P
 
 The Members tab lists **Characters**, and, once Orbweaver is set up for more than one person, **People**. Open any character's menu by clicking or tapping their row. That menu is where mute, talkativeness, speak next and remove live.
 
-Controls that only make sense for a group, such as **Group behavior**, mute, talkativeness and speak next, appear once the room has two or more characters, and only for the host.
+Controls that only make sense for a group, such as **Group behavior**, mute, talkativeness and speak next, appear once the room has two or more characters, and only for the host. The one exception is **Wait for everyone before replying**, which needs people instead of characters. → [[Wait for everyone before replying|Rooms-and-Group-Chats#wait-for-everyone-before-replying]]
 
 ## Choose how the characters reply
 
@@ -133,6 +133,26 @@ A card's text (`{{user}}` in its description, scenario, greeting, examples and i
 
 The **People** list shows a filled dot next to someone who's online and a hollow ring next to someone who isn't. No dot means Orbweaver doesn't know. The host wears a **Host** badge, and you wear a **you** badge.
 
+### Wait for everyone before replying
+
+Turn this on and the characters hold their reply until every person in the room has written. Say a room has you and two friends. Each of you posts a message, and the characters answer once the last of you has. The count starts over after every reply.
+
+**Where it is.** Open the room's **This chat** settings, then **Host controls**, then **Group behavior**, and turn on **Wait for everyone before replying**. You can also open **Chat options** next to the message box and choose **Chat settings**, which takes you to the same place. Only the host sees it.
+
+**When it shows up.** The switch needs at least two people in the room and at least one character. Until a friend has joined, it isn't there, because a room with one person never has anyone to wait for. Invite someone first. → [[Share with friends|Share-with-Friends]]. The other Group behavior settings still need two or more characters, so a room with one character and two people shows only this switch.
+
+**What it does.** A message posts at once but starts no reply. The reply starts when every person who is in the room has written since the characters last spoke. If two people send the last messages at the same moment, the room still gets one reply. The switch changes only when the characters answer. Who speaks is still decided by **Who speaks each round**.
+
+**Who it waits for.** Everyone currently in the room whose account is on. Being online doesn't matter: a friend who is away from their screen is still waited on, so nobody gets skipped because their phone went to sleep. If someone leaves or is removed and everyone left has written, the reply starts right then.
+
+**What you see.** The line under the message box names who the room is waiting on, such as "Waiting for you and Sam to write." You see **you** where it means yourself. Once someone has posted a message, **Reply now** appears at the end of that line. The line steps aside while a reply is being written.
+
+**Anyone can release it early.** Any person in the room can press **Reply now**, not only the host. The characters then answer the latest message without waiting for the rest. If two people press it together, or someone presses it just as the last person sends, the room still gets one reply. Pressing it after the reply has landed does nothing.
+
+Some actions never wait. Swiping or continuing a reply, **Make (name) speak next** and the characters talking to each other all run when you ask.
+
+It's off by default, so a room you already have behaves as before.
+
 ### What each role can do
 
 Friends can chat, react, ask a character for a reply with **Generate reply**, read character cards at the level the host allows, and leave. Everything else is the host's: adding, removing and muting characters, group behavior, inviting, removing people, turning on game mode. → [[RPG mode|RPG-Mode]]
@@ -172,7 +192,7 @@ The host controls this in the room's **This chat** settings, under **Host contro
 
 ## Limits
 
-- Group controls need two or more characters and a host. A room with one character has no group behavior to edit.
+- Group controls need two or more characters and a host. A room with one character and one person has no group behavior to edit. With a second person, only **Wait for everyone before replying** is there.
 - Only one model answers a room, and it's the host's. There's no per-room model picker.
 - Characters have to come from the host's own library, and a handoff takes the ones the new host doesn't own unless you copy them.
 - In a Narrator room you can't swipe one character's lines on their own.
