@@ -17,6 +17,7 @@
 - [[Refinery|Refinery]]
 - [[Stats and Insights|Stats-and-Insights]]
 - [[Plugins|Plugins]]
+- [[Your Familiar|Your-Familiar]]
 - [[Themes|Themes]]
 - [[Share with friends|Share-with-Friends]]
 - [[Back up and restore|Back-Up-and-Restore]]

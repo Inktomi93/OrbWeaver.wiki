@@ -88,6 +88,10 @@ There is a stupid level of theme shit in Settings. Read your chat as a visual no
 
 ## Make it yours with plugins
 
+**Meet your Familiar.** A small pixel companion hatches from a cocoon and lives in the Den. Feed it, play with it, and it keeps you company while you play. Ask it for a plugin and it writes, checks and builds one in a sandbox, and nothing installs until you approve exactly what it does. → [[Your Familiar|Your-Familiar]]
+
+![Pip in the Den](images/familiar-den.png)
+
 I may have built an plugin system and isolation layer that is slightly insane. What you get out of it is a set of example plugins, each showing a different thing a plugin can do. Turn on the ones you want:
 
 - **Card Atlas** browses the big character card hubs without leaving the app, with cover art, filters and full card details, and adds any card to your library in one click.
