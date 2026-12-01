@@ -52,7 +52,7 @@ An upgrade names the installed plugin it would replace. A plugin that tries to t
 **Settings → Familiar** holds everything else: on or off, personality, context size, memory, reactions and sleep. **What your familiar may do** lists each permission in plain words:
 
 - **Write in its workspace** and **Check and build** let it work in a session.
-- **Run and test what it builds** is off by default. A test run may read your own data and send it to your Familiar's model provider, so it is yours to turn on.
+- **Run and test what it builds** lets it try the plugin before you see it. A test run may read your own data and send it to your Familiar's model provider, the one you picked when it hatched. If that is a cloud model and your chats run on a local one, untick it.
 - **Propose rules and connections** and **Propose settings changes** let it put drafts in front of you. Nothing is applied until you approve it.
 
 Changes to permissions take effect when you save.
